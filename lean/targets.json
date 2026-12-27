@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "37c7d7ec3e159c5844d091254ce17428c41e31d3f16482f6ca2413b61052f13a",
+      "source": {
+        "revision": "b7ffdb0ab946386674e62d400f4e6298e51e814e",
+        "path": "README.md",
+        "sha256": "fc994d6377b2afb4b2344fa21f2a0401817c73ba7e933dbc5bc0efe23d0f18ae",
+        "authors": [
+          "Noga Alon",
+          "Colin McDiarmid",
+          "Michael Molloy"
+        ],
+        "locator": "Open Problem Garden 49573, sentence under Conjecture",
+        "prior_credit": "Noga Alon, Colin McDiarmid and Michael Molloy posed the conjecture and verified it through degree three. Noga Alon gave a lower bound using only minimum outdegree. Vardges Melkonian studied two small degrees with length conditions. The cycle and arc set conventions follow @LAPRAI in Open Math Agents."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 0$ be an integer. In a finite nonempty loopless digraph with no parallel arcs, suppose every vertex has indegree and outdegree $k$. Then there exist $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles.",
+          "title": "Arc-disjoint directed cycles in regular digraphs",
+          "value": "The complete symmetric digraph limits any universal guarantee. The question is whether every regular digraph attains at least that many cycles."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 0$ 为整数。若一个有限非空有向图无自环、无平行弧，且每个顶点的入度和出度都为 $k$，则其中存在 $\\binom{k+1}{2}$ 个两两不共用弧的有向圈。",
+          "title": "正则有向图中两两不共用弧的有向圈",
+          "value": "完全对称有向图限制了所有正则有向图都能保证的圈数。问题是每张正则有向图能否都达到这一数量。"
+        }
+      }
+    }
+  }
 }
