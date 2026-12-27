@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "directed graph with no parallel arcs",
+      "id": "digraph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [Nonempty V] (A : V → V → Prop)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "directed graph",
+      "id": "loops",
+      "lean_fragment": "∀ v, ¬ A v v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ k $-regular",
+      "id": "outdegree",
+      "lean_fragment": "∀ v, (Finset.univ.filter (A v)).card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ k $-regular",
+      "id": "indegree",
+      "lean_fragment": "∀ v, (Finset.univ.filter (fun u => A u v)).card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a collection of $ {k+1 \\choose 2} $",
+      "id": "count",
+      "lean_fragment": "PacksDirectedCycles A ((k + 1).choose 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arc-disjoint directed cycles",
+      "id": "cycle",
+      "lean_fragment": "0 < m i ∧ Function.Injective (c i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arc-disjoint directed cycles",
+      "id": "successor",
+      "lean_fragment": "∀ j, A (c i j) (c i (finRotate (m i) j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arc-disjoint directed cycles",
+      "id": "disjoint",
+      "lean_fragment": "∀ i j, i ≠ j →\n      Disjoint (Set.range fun a => (c i a, c i (finRotate (m i) a)))\n        (Set.range fun b => (c j b, c j (finRotate (m j) b)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7ffdb0ab946386674e62d400f4e6298e51e814e",
+  "reading": {
+    "en": {
+      "contribution": "The complete symmetric digraph limits any universal guarantee. The question is whether every regular digraph attains at least that many cycles.",
+      "credit": "Noga Alon, Colin McDiarmid and Michael Molloy posed the conjecture and verified it through degree three. Noga Alon gave a lower bound using only minimum outdegree. Vardges Melkonian studied two small degrees with length conditions. The cycle and arc set conventions follow @LAPRAI in Open Math Agents.",
+      "motivation": "How many directed cycles can always be chosen if each arc is used at most once?",
+      "statement": "Let $k\\ge 0$ be an integer. In a finite nonempty loopless digraph with no parallel arcs, suppose every vertex has indegree and outdegree $k$. Then there exist $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles.",
+      "title": "Arc-disjoint directed cycles in regular digraphs"
+    },
+    "zh": {
+      "contribution": "完全对称有向图限制了所有正则有向图都能保证的圈数。问题是每张正则有向图能否都达到这一数量。",
+      "credit": "Noga Alon、Colin McDiarmid 和 Michael Molloy 提出猜想，并验证了度数不超过三的情形。Noga Alon 还在仅限制最小出度时给出了下界。Vardges Melkonian 研究了两种小度数下带圈长限制的情形。圈与弧集的定义沿用 Open Math Agents 中 @LAPRAI 的约定。",
+      "motivation": "每条弧最多用一次，能保证选出多少个有向圈？",
+      "statement": "设 $k\\ge 0$ 为整数。若一个有限非空有向图无自环、无平行弧，且每个顶点的入度和出度都为 $k$，则其中存在 $\\binom{k+1}{2}$ 个两两不共用弧的有向圈。",
+      "title": "正则有向图中两两不共用弧的有向圈"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs",
+  "review_scope": {
+    "boundary_cases": "Degree zero asks for the empty family. Two opposite arcs can make a cycle. There is no requirement that all vertices lie in the same connected component.",
+    "correspondence": {
+      "conclusion": "There is a family of the prescribed size with disjoint sets of ordered arcs.",
+      "correspondence": "The family is indexed by a finite type of the required cardinality. Each member has its own length. Pairwise disjointness tests sets of ordered arcs and allows shared vertices.",
+      "definitions": "A positive-length sequence of distinct vertices follows directed arcs, including the last step back to the first vertex. Each ordered pair denotes one arc.",
+      "hypotheses": "Opposite arcs are allowed, so a directed cycle may have length two. Each cycle visits distinct vertices before returning to its start. Different cycles may share vertices. Connectivity is unrestricted.",
+      "reviewer": "site-review-WIZCJP5mExm_pq6QgXx6FcoiUiPOZnMszmTkmj2T87k",
+      "scope": "The graph is loopless as in the encoding conventions of @LAPRAI. Opposite arcs are permitted, as in the Garden example. Theorem 1 and the opening of page 2 in the paper cover the first three positive degrees.",
+      "source_statement": "Let $k\\ge 0$ be an integer. In a finite nonempty loopless digraph with no parallel arcs, suppose every vertex has indegree and outdegree $k$. Then there exist $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles."
+    },
+    "dependencies": "Finite index types, cyclic successor, injective functions, ordered pairs and disjoint sets in Mathlib. PacksDirectedCycles is defined in this file.",
+    "domains": "Finite nonempty loopless digraphs with at most one arc in each ordered direction. Both degrees are the same natural number at every vertex.",
+    "nonvacuity": "The complete symmetric digraph on two vertices has indegree and outdegree one and contains a directed cycle.",
+    "preparer": "site-publication-b7ffdb0ab946386674e62d400f4e6298e51e814e",
+    "reviewer": "site-review-WIZCJP5mExm_pq6QgXx6FcoiUiPOZnMszmTkmj2T87k",
+    "source_sha256": "fc994d6377b2afb4b2344fa21f2a0401817c73ba7e933dbc5bc0efe23d0f18ae",
+    "target_digest": "37c7d7ec3e159c5844d091254ce17428c41e31d3f16482f6ca2413b61052f13a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Colin McDiarmid",
+      "Michael Molloy"
+    ],
+    "locator": "Open Problem Garden 49573, sentence under Conjecture",
+    "path": "README.md",
+    "prior_credit": "Noga Alon, Colin McDiarmid and Michael Molloy posed the conjecture and verified it through degree three. Noga Alon gave a lower bound using only minimum outdegree. Vardges Melkonian studied two small degrees with length conditions. The cycle and arc set conventions follow @LAPRAI in Open Math Agents.",
+    "revision": "b7ffdb0ab946386674e62d400f4e6298e51e814e",
+    "sha256": "fc994d6377b2afb4b2344fa21f2a0401817c73ba7e933dbc5bc0efe23d0f18ae"
+  },
+  "source_digest": "fc994d6377b2afb4b2344fa21f2a0401817c73ba7e933dbc5bc0efe23d0f18ae",
+  "sources": {
+    "README.md": {
+      "sha256": "fc994d6377b2afb4b2344fa21f2a0401817c73ba7e933dbc5bc0efe23d0f18ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Logic.Equiv.Fin.Rotate\nimport Mathlib.Data.Fintype.Card\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Set.Lattice.Disjoint\nimport Mathlib.Data.Set.Lattice.Image\n\ndef PacksDirectedCycles {V : Type} (A : V → V → Prop) (r : ℕ) : Prop :=\n  ∃ (m : Fin r → ℕ) (c : ∀ i, Fin (m i) → V),\n    (∀ i, 0 < m i ∧ Function.Injective (c i) ∧\n      ∀ j, A (c i j) (c i (finRotate (m i) j))) ∧\n    ∀ i j, i ≠ j →\n      Disjoint (Set.range fun a => (c i a, c i (finRotate (m i) a)))\n        (Set.range fun b => (c j b, c j (finRotate (m j) b)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (A : V → V → Prop) [DecidableRel A] (k : ℕ),\n    (∀ v, ¬ A v v) →\n    (∀ v, (Finset.univ.filter (A v)).card = k) →\n    (∀ v, (Finset.univ.filter (fun u => A u v)).card = k) →\n    PacksDirectedCycles A ((k + 1).choose 2)\n",
+    "state": "preparing",
+    "target_digest": "37c7d7ec3e159c5844d091254ce17428c41e31d3f16482f6ca2413b61052f13a"
+  },
+  "target_id": "proposition"
+}

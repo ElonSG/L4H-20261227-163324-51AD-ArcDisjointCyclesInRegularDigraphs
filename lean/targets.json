@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "37c7d7ec3e159c5844d091254ce17428c41e31d3f16482f6ca2413b61052f13a",
-      "source": {
-        "revision": "b7ffdb0ab946386674e62d400f4e6298e51e814e",
-        "path": "README.md",
-        "sha256": "fc994d6377b2afb4b2344fa21f2a0401817c73ba7e933dbc5bc0efe23d0f18ae",
-        "authors": [
-          "Noga Alon",
-          "Colin McDiarmid",
-          "Michael Molloy"
-        ],
-        "locator": "Open Problem Garden 49573, sentence under Conjecture",
-        "prior_credit": "Noga Alon, Colin McDiarmid and Michael Molloy posed the conjecture and verified it through degree three. Noga Alon gave a lower bound using only minimum outdegree. Vardges Melkonian studied two small degrees with length conditions. The cycle and arc set conventions follow @LAPRAI in Open Math Agents."
-      },
       "reading": {
         "en": {
           "statement": "Let $k\\ge 0$ be an integer. In a finite nonempty loopless digraph with no parallel arcs, suppose every vertex has indegree and outdegree $k$. Then there exist $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles.",
@@ -37,7 +23,45 @@
           "title": "正则有向图中两两不共用弧的有向圈",
           "value": "完全对称有向图限制了所有正则有向图都能保证的圈数。问题是每张正则有向图能否都达到这一数量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Degree zero asks for the empty family. Two opposite arcs can make a cycle. There is no requirement that all vertices lie in the same connected component.",
+        "correspondence": {
+          "conclusion": "There is a family of the prescribed size with disjoint sets of ordered arcs.",
+          "correspondence": "The family is indexed by a finite type of the required cardinality. Each member has its own length. Pairwise disjointness tests sets of ordered arcs and allows shared vertices.",
+          "definitions": "A positive-length sequence of distinct vertices follows directed arcs, including the last step back to the first vertex. Each ordered pair denotes one arc.",
+          "hypotheses": "Opposite arcs are allowed, so a directed cycle may have length two. Each cycle visits distinct vertices before returning to its start. Different cycles may share vertices. Connectivity is unrestricted.",
+          "reviewer": "site-review-WIZCJP5mExm_pq6QgXx6FcoiUiPOZnMszmTkmj2T87k",
+          "scope": "The graph is loopless as in the encoding conventions of @LAPRAI. Opposite arcs are permitted, as in the Garden example. Theorem 1 and the opening of page 2 in the paper cover the first three positive degrees.",
+          "source_statement": "Let $k\\ge 0$ be an integer. In a finite nonempty loopless digraph with no parallel arcs, suppose every vertex has indegree and outdegree $k$. Then there exist $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles."
+        },
+        "dependencies": "Finite index types, cyclic successor, injective functions, ordered pairs and disjoint sets in Mathlib. PacksDirectedCycles is defined in this file.",
+        "domains": "Finite nonempty loopless digraphs with at most one arc in each ordered direction. Both degrees are the same natural number at every vertex.",
+        "evidence": {
+          "audit_sha256": "6381bf6c96f5d364116f43caba4c380be1c5e0db6d1bd7b86fcdca077012d091",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44ddbcf7d72a5f0e8e26ef3bb8c367ab19dbc44916484ee1cf6683fd6277d887"
+        },
+        "nonvacuity": "The complete symmetric digraph on two vertices has indegree and outdegree one and contains a directed cycle.",
+        "preparer": "site-publication-b7ffdb0ab946386674e62d400f4e6298e51e814e",
+        "reviewer": "site-review-WIZCJP5mExm_pq6QgXx6FcoiUiPOZnMszmTkmj2T87k",
+        "source_sha256": "fc994d6377b2afb4b2344fa21f2a0401817c73ba7e933dbc5bc0efe23d0f18ae",
+        "target_digest": "37c7d7ec3e159c5844d091254ce17428c41e31d3f16482f6ca2413b61052f13a"
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Colin McDiarmid",
+          "Michael Molloy"
+        ],
+        "locator": "Open Problem Garden 49573, sentence under Conjecture",
+        "path": "README.md",
+        "prior_credit": "Noga Alon, Colin McDiarmid and Michael Molloy posed the conjecture and verified it through degree three. Noga Alon gave a lower bound using only minimum outdegree. Vardges Melkonian studied two small degrees with length conditions. The cycle and arc set conventions follow @LAPRAI in Open Math Agents.",
+        "revision": "b7ffdb0ab946386674e62d400f4e6298e51e814e",
+        "sha256": "fc994d6377b2afb4b2344fa21f2a0401817c73ba7e933dbc5bc0efe23d0f18ae"
+      },
+      "state": "ready",
+      "target_digest": "37c7d7ec3e159c5844d091254ce17428c41e31d3f16482f6ca2413b61052f13a"
     }
   }
 }
