@@ -1,0 +1,4 @@
+'DirectedPacking.FiveRepeatedPairReduction.no_split_bound' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveRepeatedPairReduction.witness_groups_bound' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveRepeatedPairReduction.bounded_support' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveRepeatedPairReduction.ten_endpoints_bound' depends on axioms: [propext, Quot.sound]
