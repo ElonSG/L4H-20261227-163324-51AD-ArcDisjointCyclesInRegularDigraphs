@@ -1,0 +1,4 @@
+'DirectedPacking.FiveFiniteReduction.blocked_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveFiniteReduction.order_sixteen_seven_digon_schedule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
