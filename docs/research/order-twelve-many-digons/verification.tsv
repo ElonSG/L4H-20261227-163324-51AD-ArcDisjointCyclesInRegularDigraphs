@@ -1,0 +1,4 @@
+program	compile_exit	replay_exit
+check_girth_five	0	0
+check_girth_six_seven	0	0
+check_twelve	0	0

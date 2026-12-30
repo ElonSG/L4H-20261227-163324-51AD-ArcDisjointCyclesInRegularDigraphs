@@ -1,0 +1,11 @@
+mixed crossing bound checked exhaustively for cycle lengths 7 through 12
+cyclic local reconnection checked on explicit families of lengths 2 through 6
+digons=6, first step=66, packing lengths=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 5, 5, 10]
+digons=7, first step=116, packing lengths=[2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 9]
+digons=8, first step=188, packing lengths=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 5, 5, 9]
+digons=9, first step=706, packing lengths=[2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 5, 6]
+digons=10, first step=241, packing lengths=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 5, 5, 9]
+digons=11, first step=261, packing lengths=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 6, 9]
+digons=12, first step=245, packing lengths=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 6, 7]
+digons=13, first step=300, packing lengths=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 5, 7]
+digons=14, first step=374, packing lengths=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 5, 9]

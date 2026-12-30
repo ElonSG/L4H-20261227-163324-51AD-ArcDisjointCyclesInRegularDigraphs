@@ -1,0 +1,3 @@
+acyclic graphs checked=2097152, count-bound survivors=0
+five-cycle graphs checked=177147, count-bound survivors=0
+six-cycle graphs checked=729, survivors=0, bare seven-cycle survivor=false
