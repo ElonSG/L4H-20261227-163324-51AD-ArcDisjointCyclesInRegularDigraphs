@@ -1,0 +1,13 @@
+case	solver_seconds	solver_exit	clauses	certificate_actions	lean_result
+three-5-66	108.69	20	62242	2456046	verified
+three-6-62	7.56	20	61097	327492	verified
+three-7-62	0.02	20	63289	24253	verified
+four-4-51	25.21	20	55301	744770	verified
+four-5-46	0.46	20	53428	66963	verified
+four-6-46	0.06	20	55343	19258	verified
+four-7-46	0.01	20	57595	19272	verified
+five-3-40	10.60	20	94484	393929	verified
+five-4-37	0.99	20	94961	120543	verified
+five-5-37	0.41	20	97972	76969	verified
+five-6-37	0.05	20	101285	16215	verified
+five-7-37	0.02	20	105199	15807	verified

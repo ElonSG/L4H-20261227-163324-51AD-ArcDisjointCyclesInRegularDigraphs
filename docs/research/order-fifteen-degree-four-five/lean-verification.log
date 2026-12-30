@@ -1,0 +1,16 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'DirectedPacking.hall_shortage_saturates_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.shortage_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.exists_split_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.split_out_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.split_in_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.cycle_of_out_on_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.packing_lifts_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Four.exists_split_vertex_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Four.split_preserves_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Four.exists_ordinary_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Four.fourteen_ordinary_split_to_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Four.fifteen_ordinary_split_to_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Four.at_least_eleven_bound' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.Four.digon_deletions' depends on axioms: [propext, Quot.sound]
+replaying FifteenDegreeFour

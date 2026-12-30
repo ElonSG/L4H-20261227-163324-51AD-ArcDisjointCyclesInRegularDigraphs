@@ -1,0 +1,9 @@
+girth=8, topologically ordered DAGs: 2097152
+bound on all original arcs: 39, tied DAGs 6
+girth=9, topologically ordered DAGs: 32768
+bound on all original arcs: 34, tied DAGs 3
+girth=10, topologically ordered DAGs: 1024
+bound on all original arcs: 30, tied DAGs 2
+girth=8, topologically ordered DAGs: 2097152
+bound on all original arcs: 39, tied DAGs 6
+target=38, outside graphs tried exactly=108, crossing size pairs tried exactly=108, realized graphs=0
