@@ -1,0 +1,25 @@
+# Missing-arc splitting for ten-regular tournaments
+
+Every ten-regular tournament on twenty-one vertices admits deletion of one vertex and insertion of ten missing arcs. The twenty-vertex loopless digraph keeps both degrees ten. Any arc-disjoint packing in the smaller digraph lifts back with its size preserved. The twenty-vertex bound of 55 cycles is the premise of the Lean implication. [Lean implication](lean/TenReduction.lean) · [Frozen target](../../../lean/targets/proposition/Target.lean) · [Earlier cycle lift](../regular-tournament-eleven-split/README.md)
+
+If Hall's condition fails at $v$, the incoming and outgoing obstruction shores $S,T$ have total size eleven and all cross arcs point from $S$ to $T$. The degree bounds give the shapes $(3,8),(4,7),(5,6)$ up to reversal. [Shore classification](lean/TenCounts.lean)
+
+In the $(3,8)$ case the incoming triangle is saturated. First choose a vertex of the triangle and the fixed pairing for its predecessor. The remaining eight-by-eight matching uses the incoming neighbors outside that triangle, with one vertex removed for the explicit pair going to $v$. The outside arc budget into $T$ is twenty. Summing degrees over both sides of a completely forbidden rectangle of total shore size nine leaves only shapes $(3,6)$ and $(4,5)$. Two such rectangles with different source sets would exceed the budget. At least one source in the rectangle receives an arc from $v$, since adding an arc to $v$ from every source would exceed their outgoing budget. Pair such a source to $v$. Every possible residual rectangle then loses a source. [Rectangle repair](lean/ThreeEightMatching.lean) · [Three-vertex shore](lean/UnbalancedTen.lean)
+
+In the $(4,7)$ case the four-vertex lemma produces a triangle and a fourth vertex $k$ with an outside successor. Two vertices of $S$ exhaust their outgoing degrees inside $S$ and towards $v,T$. Delete one of those saturated vertices on the triangle. After the three explicit pairs, the remaining seven-by-seven matching can have a Hall obstruction only through a fully forbidden row or a two-by-six rectangle. The outside budget of fourteen forces all two-by-six rectangles to have the same pair of sources, or to include a fully forbidden source if one exists. The two outside pairings to $v$ and $k$ can absorb the required sources. The proof uses the arc between the two candidates to rule out excess saturation at both. [Rectangle bound](lean/FourSevenMatching.lean) · [Choice of the two sources](lean/FourSevenChoices.lean) · [Four-vertex shore](lean/FourSevenRepair.lean)
+
+For $(5,6)$, first try a vertex of $S$ with at least three internal successors. A second obstruction of either middle size forces every target in its intersection with $T$ to have no internal predecessor in $T$. The degree counts force at least two such targets, which contradicts the tournament arc between them. If every vertex of $S$ has internal outdegree at most two, they all have internal outdegree two. Reverse the arcs and choose a vertex of the six-vertex shore with at least three successors in the reversal. A second middle-size obstruction now forces zero internal outdegree for a vertex of the original $S$, again a contradiction. The only possible empty target intersection would require two internal predecessor vertices to dominate the chosen vertex and all its internal successors. One must also dominate the other, exceeding its internal degree bound of four. The other shore sizes are handled by the explicit repairs. [Middle-size obstruction](lean/FiveSixTen.lean) · [Vertex selection](lean/TenExists.lean)
+
+The independent Rust replay verifies four twenty-one-vertex tournaments. The $(3,8)$ example realizes a forbidden four-by-five rectangle. The two $(4,7)$ examples realize a two-by-six rectangle and a fully forbidden row respectively. A $(5,6)$ example checks the middle-size starting obstruction. For each replacement, Rust checks both restored degrees and twenty distinct original arcs. [Examples](check_ten.rs) · [Observed output](check_ten.log)
+
+## Verification
+
+Use the pinned Lean 4.35.0 environment and replay the earlier bundles in order. The ten new modules compile with trust level zero and warnings as errors and pass kernel replay. [Earlier bundles](../regular-tournament-nineteen-split/README.md) · [Verification](verification.tsv) · [Axioms](axioms.txt)
+
+~~~sh
+sh replay.sh "$pinned_lake_environment" "$replayed_eleven_vertex_bundle" "$replayed_thirteen_vertex_bundle" "$replayed_fifteen_vertex_bundle" "$replayed_seventeen_vertex_bundle" "$replayed_nineteen_vertex_bundle" "$fresh_work"
+rustc --edition=2021 -O -D warnings check_ten.rs -o "$fresh_work/check_ten"
+"$fresh_work/check_ten"
+~~~
+
+The Codex GPT-6 older-literature agent developed and formalized the degree-ten repairs and constructed the examples. The proofs reuse degree restoration, cycle lift and the earlier four-vertex lemma. Original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Alon–McDiarmid–Molloy, Conjecture 1](https://web.math.princeton.edu/~nalon/PDFS/cycles6.pdf#page=1)

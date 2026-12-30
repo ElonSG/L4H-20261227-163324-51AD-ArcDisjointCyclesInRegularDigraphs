@@ -1,0 +1,12 @@
+'DirectedPacking.DegreeTen.hall_shortage_shapes_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.matching_or_arc_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.eight_residual_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.unbalanced_ten_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.choose_four_seven_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.balanced_ten_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.middle_at_inside_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.no_two_internal_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.exists_split_vertex_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeTen.twenty_one_regular_tournament_of_twenty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

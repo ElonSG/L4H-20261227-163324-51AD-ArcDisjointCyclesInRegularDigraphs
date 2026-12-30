@@ -1,0 +1,11 @@
+module	strict_compile_exit	leanchecker_exit
+TenCounts	0	0
+TenMatching	0	0
+ThreeEightMatching	0	0
+UnbalancedTen	0	0
+FourSevenMatching	0	0
+FourSevenChoices	0	0
+FourSevenRepair	0	0
+FiveSixTen	0	0
+TenExists	0	0
+TenReduction	0	0
