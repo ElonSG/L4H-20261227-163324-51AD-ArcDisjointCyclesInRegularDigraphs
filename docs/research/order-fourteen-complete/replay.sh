@@ -44,4 +44,9 @@ lake env sh -ec '
     export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
     lean --root="$2" --trust=0 -DwarningAsError=true -o ShortCycleSchedules.olean "$2/ShortCycleSchedules.lean"
     leanchecker -v ShortCycleSchedules
-' sh "$out" "$source" | tee "$out/lean-verification.log"
+' sh "$out" "$source" > "$out/lean-verification.log" || {
+    status=$?
+    cat "$out/lean-verification.log" >&2
+    exit "$status"
+}
+cat "$out/lean-verification.log"
