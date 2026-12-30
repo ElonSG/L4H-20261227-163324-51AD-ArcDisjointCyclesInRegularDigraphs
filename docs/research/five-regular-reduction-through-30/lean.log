@@ -1,0 +1,3 @@
+'DirectedPacking.FiveGroupBound.group_credits' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveGroupBound.split_bound' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveGroupBound.small_support' depends on axioms: [propext, Classical.choice, Quot.sound]
