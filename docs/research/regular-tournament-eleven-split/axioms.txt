@@ -1,0 +1,8 @@
+'DirectedPacking.hall_shortage_saturates_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.shortage_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.exists_split_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.split_out_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.split_in_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.cycle_of_out_on_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.packing_lifts_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.eleven_regular_tournament_of_ten' depends on axioms: [propext, Classical.choice, Quot.sound]

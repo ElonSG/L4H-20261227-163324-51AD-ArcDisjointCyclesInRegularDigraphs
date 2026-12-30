@@ -1,0 +1,9 @@
+module	strict_compile_exit	leanchecker_exit
+TargetCycles	0	0
+SplitTournamentCounts	0	0
+HallWitness	0	0
+SplitExists	0	0
+SplitDegrees	0	0
+ClosedEdgeCycle	0	0
+SplitLiftsPacking	0	0
+TournamentReduction	0	0

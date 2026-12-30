@@ -1,0 +1,8 @@
+Florek Fig. 1, all 121 adjacency entries match the relabelled construction
+vertex k (10), deficient incoming set [0, 1, 2], allowed targets [8, 9]
+vertex 0, checked replacement arcs [(2, 1), (8, 10), (6, 3), (7, 4), (9, 5)]
+ten surviving vertices each have indegree and outdegree five
+five replacement arcs expand to ten distinct original arcs
+reduced 4-cycle [6, 3, 7, 4] lifts through the removed vertex twice and contains a simple cycle
+Florek example, 17 cycles lifted, 0 expansions visit the removed vertex more than once
+cyclic example, 15 cycles lifted, 0 expansions visit the removed vertex more than once
