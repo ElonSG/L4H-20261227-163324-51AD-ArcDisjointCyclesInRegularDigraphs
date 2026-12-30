@@ -1,0 +1,4 @@
+'DirectedPacking.FeedbackDegree.backward_count_invariant' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FeedbackDegree.quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FeedbackDegree.forced_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FeedbackDegree.degree_three_support' depends on axioms: [propext, Classical.choice, Quot.sound]
