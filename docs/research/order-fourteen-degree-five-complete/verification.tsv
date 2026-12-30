@@ -1,0 +1,7 @@
+case	solver_exit	clauses	certificate_actions	lean_result
+one	20	90246	1315726	verified
+adjacent	20	71412	1985445	verified
+00	20	53985	995042	verified
+0i	20	50380	1026191	verified
+ii	20	53985	2245090	verified
+io	20	50380	2085715	verified
