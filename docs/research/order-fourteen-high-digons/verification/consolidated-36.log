@@ -1,0 +1,8 @@
+Cyclic exterior: girth 6, graphs considered 54748, realizations 0
+Cyclic exterior: girth 7, graphs considered 1, realizations 0
+girth=7, topologically ordered DAGs: 2097152
+bound on all original arcs: 38, tied DAGs 6
+target=36, outside graphs tried exactly=812, crossing size pairs tried exactly=834, realized graphs=0
+girth=6, topologically ordered DAGs: 268435456
+bound on all original arcs: 46, tied DAGs 1
+target=36, outside graphs tried exactly=1247056, crossing size pairs tried exactly=2535721, realized graphs=0
