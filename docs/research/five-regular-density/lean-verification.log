@@ -1,0 +1,4 @@
+'DirectedPacking.FiveDensity.total_crossing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveDensity.exterior_weight_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveDensity.arc_bound' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveDensity.many_digons_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
