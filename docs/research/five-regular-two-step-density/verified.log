@@ -1,0 +1,5 @@
+'DirectedPacking.FiveTwoStep.exterior_arc_nonnegative' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveTwoStep.exterior_weight_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveTwoStep.total_crossing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveTwoStep.arc_bound' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveTwoStep.five_digon_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
