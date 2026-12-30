@@ -1,0 +1,7 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'DirectedPacking.Packing32.card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Packing32.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Packing32.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Packing32.excludes_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Packing32.packing_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OrderFourteenPacking32
