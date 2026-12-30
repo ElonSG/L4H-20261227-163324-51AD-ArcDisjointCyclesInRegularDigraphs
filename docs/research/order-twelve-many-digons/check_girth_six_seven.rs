@@ -23,6 +23,7 @@ fn max_crossings<const OUT: usize>(
     differences: [isize; OUT],
     distance: [[usize; OUT]; OUT],
     girth: usize,
+    minimum_crossings: usize,
 ) -> (usize, Vec<([usize; OUT], [usize; OUT])>) {
     let mut best = 0;
     let mut witnesses = Vec::new();
@@ -58,11 +59,8 @@ fn max_crossings<const OUT: usize>(
         });
         if admissible {
             let size = into.iter().sum::<usize>() + out.iter().sum::<usize>();
-            if size > best {
-                best = size;
-                witnesses.clear();
-            }
-            if size == best {
+            best = best.max(size);
+            if size >= minimum_crossings {
                 witnesses.push((into, out));
             }
         }
@@ -131,13 +129,15 @@ fn realize<const OUT: usize>(
     extend(&options, &distance, &mut Vec::new(), girth)
 }
 
-fn check<const OUT: usize>(girth: usize, target: usize) -> (usize, usize) {
+fn check<const OUT: usize>(girth: usize, target: usize) -> (usize, usize, usize) {
     force_small_crossings(girth);
     let pairs = (0..OUT)
         .flat_map(|a| (a + 1..OUT).map(move |b| (a, b)))
         .collect::<Vec<_>>();
     let mut bound = 0;
     let mut count = 0;
+    let mut checked_shapes = 0;
+    let mut checked_sizes = 0;
     let mut realizable = 0;
     for dag in 0u32..1 << pairs.len() {
         let mut diff = [0isize; OUT];
@@ -159,9 +159,12 @@ fn check<const OUT: usize>(girth: usize, target: usize) -> (usize, usize) {
                 }
             }
         }
-        let (crossings, witnesses) = max_crossings(diff, distance, girth);
-        let candidate = girth + dag.count_ones() as usize + crossings;
+        let internal = girth + dag.count_ones() as usize;
+        let (crossings, witnesses) = max_crossings(diff, distance, girth, target - internal);
+        let candidate = internal + crossings;
         if candidate >= target {
+            checked_shapes += 1;
+            checked_sizes += witnesses.len();
             let arcs = pairs
                 .iter()
                 .enumerate()
@@ -187,15 +190,14 @@ fn check<const OUT: usize>(girth: usize, target: usize) -> (usize, usize) {
         1 << pairs.len()
     );
     println!("bound on all original arcs: {bound}, tied DAGs {count}");
+    println!(
+        "target={target}, outside graphs tried exactly={checked_shapes}, crossing size pairs tried exactly={checked_sizes}, realized graphs={realizable}"
+    );
     assert_eq!(realizable, 0);
-    if bound >= target {
-        assert_eq!(bound, target);
-        println!("no exact crossing assignment at arc count {target}");
-    }
-    (bound, count)
+    (bound, count, checked_shapes)
 }
 
 fn main() {
-    assert_eq!(check::<6>(6, 31), (31, 3));
-    assert_eq!(check::<5>(7, 31), (27, 2));
+    assert_eq!(check::<6>(6, 30), (31, 3, 56));
+    assert_eq!(check::<5>(7, 30), (27, 2, 0));
 }

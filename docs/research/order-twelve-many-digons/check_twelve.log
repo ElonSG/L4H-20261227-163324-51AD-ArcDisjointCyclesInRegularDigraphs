@@ -1,6 +1,10 @@
 mixed crossing bound checked exhaustively for cycle lengths 7 through 12
 cyclic local reconnection checked on explicit families of lengths 2 through 6
 fifty arcs, missing squares=92, missing triangles=0, complete triples=90, directed triangles=12
+arcs=52, triangle=[0, 1, 6], degree-five vertices=4->2
+arcs=49, triangle=[0, 3, 8], degree-five vertices=2->1
+arcs=46, triangle=[0, 5, 9], degree-five vertices=1->1
+digons=4, first step=0, packing lengths=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 5, 6, 11]
 digons=5, first step=0, packing lengths=[2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 6, 6, 11]
 digons=6, first step=27, packing lengths=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 6, 10]
 digons=7, first step=10138, packing lengths=[2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 6]

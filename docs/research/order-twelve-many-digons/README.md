@@ -1,10 +1,12 @@
-# Cycle packing on twelve vertices with at least five digons
+# Cycle packing on twelve vertices with at least four digons
 
-A loopless 5-regular digraph on twelve vertices without parallel arcs contains at least fifteen arc-disjoint simple directed cycles if it has at least five digons. A digon is an unordered pair carrying an arc in each direction. Removing its two arcs for each of the $b$ digons leaves a balanced oriented graph $H$ with $60-2b$ arcs. A balanced graph has equal incoming and outgoing degrees at every vertex. It suffices to find $15-b$ arc-disjoint cycles in $H$.
+A loopless 5-regular digraph on twelve vertices without parallel arcs contains at least fifteen arc-disjoint simple directed cycles if it has at least four digons. A digon is an unordered pair carrying an arc in each direction. Removing its two arcs for each of the $b$ digons leaves a balanced oriented graph $H$ with $60-2b$ arcs. A balanced graph has equal incoming and outgoing degrees at every vertex. It suffices to find $15-b$ arc-disjoint cycles in $H$.
 
 ## A directed triangle at forty-nine arcs
 
-A balanced oriented graph on twelve vertices has degrees at most five. If it has at least 49 arcs, some vertex $v$ has indegree and outdegree five. Let $S$ be its five in-neighbors, $T$ its five out-neighbors, and $w$ the one remaining vertex. If there is no directed triangle, no arc runs from $T$ to $S$. The total indegree on $S$ is at most $\binom52+5=15$, from internal arcs of $S$ and arcs from $w$. The total outdegree on $T$ is at most 15 by the reverse count. Adding the common indegree and outdegree at each of $v$ and $w$ gives a total arc bound of $15+15+5+5=40$, a contradiction.
+A balanced oriented graph on twelve vertices has degrees at most five. If it has at least 49 arcs, some vertex $v$ has indegree and outdegree five. Let $S$ be its five in-neighbors, $T$ its five out-neighbors, and $w$ the one remaining vertex. Write $e$ for the number of arcs from $T$ to $S$. Each corresponds to a distinct directed triangle through $v$. The total indegree on $S$ is at most $\binom52+5+e$, from internal arcs of $S$, arcs from $w$, and arcs from $T$. The total outdegree on $T$ satisfies the same bound. By balance, adding the degrees of $v$ and $w$ yields $m\le40+2e$. Therefore every degree-five vertex lies in at least $\lceil(m-40)/2\rceil$ triangles when $m>40$.
+
+At 49 arcs and with at least two vertices of degree five, some triangle omits a degree-five vertex. If there are at least four degree-five vertices, any triangle does so. With exactly three, a triangle containing all three would be unique on that vertex set, whereas a degree-five vertex lies in at least five triangles. With exactly two, suppose every triangle contains both, and name them so that one is $v$ and the other $z\in S$. All $T$-to-$S$ arcs would then enter $z$. There must be five of them, so $w$ cannot send an arc to $z$ because $z$ already has five incoming arcs. The total indegree on $S$ is therefore at most $10+4+5=19$ and the total outdegree on $T$ is at most $10+5+5=20$. Also $w$ has degree at most four since $v,z$ are the only degree-five vertices. Hence $m\le19+20+5+4=48$, a contradiction.
 
 The next count also gives a quantitative lower bound on the number of directed triangles.
 
@@ -61,9 +63,9 @@ where $s=0$, or $s=1$ and $|\delta|\le1$. The replays first enumerate these size
 
 If $g=6$ and $X$ has a directed cycle, it is a chordless six-cycle because $|X|=6$. The outside degree differences are zero and the crossing bound gives at most two arcs at each outside vertex. The graph therefore has at most $6+6+12=24$ arcs.
 
-If $X$ is acyclic, a topological ordering places every outside arc from a smaller to a larger index. For $g=6$ the replay examines all $2^{15}=32768$ subsets of these pairs. From the size constraints, the maximum possible total arc count across all these subsets is at most 31. Exactly three outside graphs reach the size bound 31. For each of them, the replay tries every crossing set assignment with that arc count, enforcing the path distance restrictions and equality of the two crossing degrees at each vertex of $C$. All three fail. Hence when $g=6$ the graph has at most 30 arcs.
+If $X$ is acyclic, a topological ordering places every outside arc from a smaller to a larger index. For $g=6$ the replay examines all $2^{15}=32768$ subsets of these pairs. From the size constraints, the maximum possible total arc count across all these subsets is at most 31. Exactly three outside graphs reach the size bound 31. In all, 56 outside graphs admit a size assignment allowing 30 or more arcs. For each of those graphs, the replay tries every crossing set assignment with at least 30 total arcs, enforcing the path distance restrictions and equality of the two crossing degrees at each vertex of $C$. All fail. Hence when $g=6$ the graph has at most 29 arcs.
 
-If $g=7$, outside cycles are impossible on the remaining five vertices. The same crossing size enumeration on all $2^{10}=1024$ acyclic arc sets gives a total arc bound of 27. Combining these counts with the bounds for $g\ge8$ proves that at least 31 arcs force a cycle of length at most five.
+If $g=7$, outside cycles are impossible on the remaining five vertices. The same crossing size enumeration on all $2^{10}=1024$ acyclic arc sets gives a total arc bound of 27. Combining these counts with the bounds for $g\ge8$ proves that at least 30 arcs force a cycle of length at most five.
 
 ### Five-cycle case
 
@@ -91,8 +93,11 @@ Let $n_j$ count the vertices of multiplicity $j$. If the maximum packing has two
 
 Deleting a simple directed cycle leaves a balanced oriented graph on the same vertex set.
 
+For $b=4$, the first residual graph has 52 arcs and at least four vertices of degree five. Indeed, deleting four digons touches at most eight vertices. If there are at least five degree-five vertices, any triangle leaves at least two degree-five vertices. If there are exactly four, fix a degree-five vertex. It lies in at least six triangles by the degree count, and at most three of those can use only degree-five vertices. Thus the first triangle can always be chosen to leave at least two degree-five vertices. The remaining graph has 49 arcs. By the selection lemma above, the second triangle can leave at least one degree-five vertex. That vertex lies in a triangle in the 46-arc remainder, giving a third deletion and leaving 43 arcs.
+
 | Digons $b$ | Initial residual arcs | Deleted cycle lengths at most | Remaining arcs at least | Cycles in the final remainder |
 | ---: | ---: | :--- | ---: | ---: |
+| 4 | 52 | $3,3,3,4,4,5,5$ | 25 | 4 |
 | 5 | 50 | $3,4,4,4,5,5$ | 25 | 4 |
 | 6 | 48 | $4,4,4,5,5$ | 26 | 4 |
 | 7 | 46 | $5,5,5,5$ | 26 | 4 |
@@ -102,7 +107,7 @@ Deleting a simple directed cycle leaves a balanced oriented graph on the same ve
 
 For $11\le b\le14$ any cycle decomposition uses at least $\lceil (60-2b)/12\rceil$ cycles, since no simple cycle is longer than twelve. This is at least $15-b$ at each of those four values. For $b\ge15$ the digons already suffice. Including the removed digons yields fifteen cycles or more in every stated case.
 
-This proves the twelve-vertex degree-five case with at least five digons. The cases with at most four digons remain open in this analysis.
+This proves the twelve-vertex degree-five case with at least four digons. The cases with at most three digons remain open in this analysis.
 
 ## Executable checks and related literature
 
@@ -110,7 +115,13 @@ This proves the twelve-vertex degree-five case with at least five digons. The ca
 sh replay.sh "$fresh_work"
 ~~~
 
-The two finite shortest-cycle enumerations prove the stated bounds for girth five through seven. The third replay exhausts the disjoint mixed crossing-neighborhood patterns on cycle lengths seven through twelve, checks the local reconnection on examples with two to six cycles, and validates arc partitions in ten independently constructed 5-regular graphs with five through fourteen digons. Its b=5 example checks the missing-pair counts and the resulting triangle inequality against the numbers obtained from all triples. These examples illustrate the general argument. [Girth five](check_girth_five.rs) · [Girth six and seven](check_girth_six_seven.rs) · [Examples](check_twelve.rs) · [Observed exits](verification.tsv)
+The two finite shortest-cycle enumerations prove the stated bounds for girth five through seven. The third replay exhausts the disjoint mixed crossing-neighborhood patterns on cycle lengths seven through twelve, checks the local reconnection on examples with two to six cycles, and validates arc partitions in eleven independently constructed 5-regular graphs with four through fourteen digons. The $b=4$ example checks degree-five vertex retention after each triangle deletion. The $b=5$ example checks the missing-pair counts and the resulting triangle inequality against the numbers obtained from all triples. [Girth five](check_girth_five.rs) · [Girth six and seven](check_girth_six_seven.rs) · [Examples](check_twelve.rs) · [Observed exits](verification.tsv)
+
+Lean verifies that every balanced oriented graph on twelve vertices has maximum degree at most five, that each degree-five vertex lies in a directed triangle when there are at least 41 arcs, and that some directed triangle exists at 49 or more arcs. These declarations use only `propext`, `Classical.choice` and `Quot.sound`. The triangle selection argument, girth searches and final packing bound are checked by the written proof and the Rust replays above. [Lean module](lean/DenseTriangle.lean) · [Kernel replay](lean-verification.log)
+
+~~~sh
+sh replay-lean.sh "$pinned_lake_environment" "$fresh_lean_work"
+~~~
 
 Alon, McDiarmid and Molloy pose the unrestricted bound as Conjecture 1. Huang et al. give the general girth bound $6n^2/m$ for Eulerian digraphs in Corollary 1.3. The degree-and-chord count here instead uses twelve vertices and the absence of digons after deletion. Bessy et al. use a different chord argument in Theorem 11 to shorten a prescribed packing in a tournament. [Alon–McDiarmid–Molloy](https://web.math.princeton.edu/~nalon/PDFS/cycles6.pdf#page=1) · [Huang et al.](https://arxiv.org/pdf/1202.2602v1) · [Bessy et al.](https://hal-lirmm.ccsd.cnrs.fr/lirmm-03271568v1/document)
 

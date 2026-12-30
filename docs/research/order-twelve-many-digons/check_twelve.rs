@@ -226,6 +226,77 @@ fn check_triangle_bound_at_fifty_arcs(graph: &Graph) {
     );
 }
 
+fn delete_triangle_preserving_degree_five(graph: &mut Graph, required: usize) -> Vec<usize> {
+    let full = (0..N)
+        .filter(|&v| graph[v].iter().filter(|&&arc| arc).count() == DEGREE)
+        .collect::<Vec<_>>();
+    for a in 0..N {
+        for b in a + 1..N {
+            for c in b + 1..N {
+                if full.iter().filter(|v| ![a, b, c].contains(v)).count() < required {
+                    continue;
+                }
+                let triangle = if graph[a][b] && graph[b][c] && graph[c][a] {
+                    vec![a, b, c]
+                } else if graph[a][c] && graph[c][b] && graph[b][a] {
+                    vec![a, c, b]
+                } else {
+                    continue;
+                };
+                for (tail, head) in cycle_arcs(&triangle) {
+                    graph[tail][head] = false;
+                }
+                return triangle;
+            }
+        }
+    }
+    panic!("no triangle preserving {required} degree-five vertices");
+}
+
+fn verify_four_digon_example(mut graph: Graph) -> Vec<usize> {
+    graph[2][8] = false;
+    graph[3][7] = false;
+    graph[2][7] = true;
+    graph[3][8] = true;
+    verify_regular(&graph);
+    let mut residual = graph;
+    let mut cycles = Vec::new();
+    for a in 0..N {
+        for b in a + 1..N {
+            if graph[a][b] && graph[b][a] {
+                cycles.push(vec![a, b]);
+                residual[a][b] = false;
+                residual[b][a] = false;
+            }
+        }
+    }
+    assert_eq!(cycles.len(), 4);
+    for (arcs, preserve) in [(52, 2), (49, 1), (46, 0)] {
+        assert_eq!(residual.iter().flatten().filter(|&&arc| arc).count(), arcs);
+        let before = residual
+            .iter()
+            .filter(|row| row.iter().filter(|&&arc| arc).count() == DEGREE)
+            .count();
+        let triangle = delete_triangle_preserving_degree_five(&mut residual, preserve);
+        let after = residual
+            .iter()
+            .filter(|row| row.iter().filter(|&&arc| arc).count() == DEGREE)
+            .count();
+        println!("arcs={arcs}, triangle={triangle:?}, degree-five vertices={before}->{after}");
+        cycles.push(triangle);
+    }
+    while let Some(cycle) = shortest_cycle(&residual) {
+        for (tail, head) in cycle_arcs(&cycle) {
+            residual[tail][head] = false;
+        }
+        cycles.push(cycle);
+    }
+    assert!(!residual.iter().flatten().any(|&arc| arc));
+    verify_pack(&graph, &cycles);
+    assert!(cycles.len() >= 15);
+    cycles.iter().map(Vec::len).collect()
+}
+
 fn verify_regular_examples() {
     let mut graph = [[false; N]; N];
     for a in 0..N {
@@ -244,10 +315,13 @@ fn verify_regular_examples() {
     check_triangle_bound_at_fifty_arcs(&residual);
     let cycles = pack_snapshot(&graph);
     assert!(cycles.len() >= 15);
-    let mut snapshots = BTreeMap::from([(5, (0, cycles.iter().map(Vec::len).collect::<Vec<_>>()))]);
+    let mut snapshots = BTreeMap::from([
+        (4, (0, verify_four_digon_example(graph))),
+        (5, (0, cycles.iter().map(Vec::len).collect::<Vec<_>>())),
+    ]);
     let mut random = 0x51AD_0012_u64;
     let mut switches = 0;
-    while snapshots.len() < 10 && switches < 100_000 {
+    while snapshots.len() < 11 && switches < 100_000 {
         switches += 1;
         let [a, b, c, d] = std::array::from_fn(|_| next_vertex(&mut random));
         if a != b
@@ -275,7 +349,7 @@ fn verify_regular_examples() {
             }
         }
     }
-    assert_eq!(snapshots.len(), 10);
+    assert_eq!(snapshots.len(), 11);
     for (digons, (step, lengths)) in snapshots {
         println!("digons={digons}, first step={step}, packing lengths={lengths:?}");
     }
