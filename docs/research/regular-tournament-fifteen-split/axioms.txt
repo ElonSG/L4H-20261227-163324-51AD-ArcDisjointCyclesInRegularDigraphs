@@ -1,0 +1,16 @@
+'DirectedPacking.DegreeSeven.triangle_with_low_extra_neighbor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DirectedPacking.extend_missing_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.shortage_blocks_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.complete_five_minus_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.forbidden_pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.hall_shortage_shapes_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.complete_residual_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.five_residual_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.balanced_seven_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.unbalanced_seven_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.exists_split_vertex_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSeven.fifteen_regular_tournament_of_fourteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

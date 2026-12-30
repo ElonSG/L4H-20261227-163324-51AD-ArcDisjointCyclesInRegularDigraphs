@@ -1,0 +1,12 @@
+module	strict_compile_exit	leanchecker_exit
+FourVertexPattern	0	0
+ExtendPairing	0	0
+SevenHall	0	0
+PairingBudget	0	0
+SevenCounts	0	0
+ResidualMatching	0	0
+FivePairingShores	0	0
+BalancedSeven	0	0
+UnbalancedSeven	0	0
+SevenExists	0	0
+SevenReduction	0	0

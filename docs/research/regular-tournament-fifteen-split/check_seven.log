@@ -1,0 +1,6 @@
+Hall shores (3,5), failed vertex 14, allowed targets [12, 13]
+residual forbidden pairs [(8, 3), (9, 4), (10, 5), (11, 6)], checked replacement at 0 [(2, 1), (12, 14), (8, 4), (9, 3), (10, 6), (11, 5), (13, 7)]
+fourteen surviving vertices have both degrees seven and expansion uses fourteen distinct arcs
+Hall shores (4,4), failed vertex 14, allowed targets [11, 12, 13]
+residual forbidden pairs [(9, 5)], checked replacement at 0 [(2, 1), (11, 14), (8, 3), (9, 4), (10, 5), (12, 6), (13, 7)]
+fourteen surviving vertices have both degrees seven and expansion uses fourteen distinct arcs
