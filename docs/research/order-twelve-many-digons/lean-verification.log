@@ -1,4 +1,12 @@
+lean-toolchain: OK
+lake-manifest.json: OK
 'DirectedPacking.Twelve.degree_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirectedPacking.Twelve.triangle_through_degree_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirectedPacking.Twelve.triangle_of_forty_nine_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying DenseTriangle
+'DirectedPacking.Twelve.residual_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Twelve.missingPair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Twelve.zero_digon_missing_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Twelve.one_digon_missing_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Twelve.one_digon_missing_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DigonTopology

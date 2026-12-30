@@ -1,6 +1,8 @@
-# Cycle packing on twelve vertices with at least two digons
+# Cycle packing on twelve vertices
 
-A loopless 5-regular digraph on twelve vertices without parallel arcs contains at least fifteen arc-disjoint simple directed cycles if it has at least two digons. A digon is an unordered pair carrying an arc in each direction. Removing its two arcs for each of the $b$ digons leaves a balanced oriented graph $H$ with $60-2b$ arcs. A balanced graph has equal incoming and outgoing degrees at every vertex. It suffices to find $15-b$ arc-disjoint cycles in $H$.
+Every loopless 5-regular digraph on twelve vertices without parallel arcs contains at least fifteen arc-disjoint simple directed cycles. A digon is an unordered pair carrying an arc in each direction. Removing its two arcs for each of the $b$ digons leaves a balanced oriented graph $H$ with $60-2b$ arcs. A balanced graph has equal incoming and outgoing degrees at every vertex. It suffices to find $15-b$ arc-disjoint cycles in $H$.
+
+With zero digons, the missing pairs form a perfect matching. With one digon, its endpoints have missing degree three in the residual graph. Each has two distinct missing neighbors apart from the other endpoint, and the remaining six vertices have three missing pairs forming a matching. The linked finite replay enumerates the orientations of these two topologies and checks the required packings. The sections below prove the cases with at least two digons. [Zero- and one-digon proof](few-digons/README.md) · [Lean topology lemmas](lean/DigonTopology.lean)
 
 ## A directed triangle at forty-nine arcs
 
@@ -119,7 +121,13 @@ For $b=4$, the first residual graph has 52 arcs and at least four vertices of de
 
 For $11\le b\le14$ any cycle decomposition uses at least $\lceil (60-2b)/12\rceil$ cycles, since no simple cycle is longer than twelve. This is at least $15-b$ at each of those four values. For $b\ge15$ the digons already suffice. Including the removed digons yields fifteen cycles or more in every stated case.
 
-This proves the twelve-vertex degree-five case with at least two digons. The cases with zero or one digon remain open in this analysis.
+This proves the twelve-vertex degree-five case with at least two digons. Together with the finite checks for zero and one digon, it proves the degree-five bound for every digon count.
+
+## Degree six and a tournament consequence
+
+The loopless complement of a twelve-vertex 6-regular digraph is 5-regular. Its one-way part is the reverse of the original one-way part. Taking all digons and then packing the one-way part preserves the maximum cycle count by the complement identity in the topic opening. The two digon counts differ by six since the total arc counts are 72 and 60. Thus every twelve-vertex 6-regular digraph has at least 21 arc-disjoint simple directed cycles.
+
+Together with the earlier degree-six splitting theorem, this gives 21 arc-disjoint cycles in every regular tournament on thirteen vertices. The Lean theorem for splitting and lifting retains the twelve-vertex degree-six bound as its premise. The argument here uses the written complement identity and finite twelve-vertex results to discharge that premise. [Complement identity](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2) · [Degree-six Lean reduction](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8224188504)
 
 ## Executable checks and related literature
 

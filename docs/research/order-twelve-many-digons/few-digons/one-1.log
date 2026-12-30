@@ -1,0 +1,32 @@
+normalized root stars=119
+star=1, blocks=[0, 0, 1, 13, 15], verified=2620740, unresolved=0, limit_reached=false, first_unresolved=None, seconds=16.008
+star=5, blocks=[0, 0, 5, 6, 15], verified=2519582, unresolved=0, limit_reached=false, first_unresolved=None, seconds=15.778
+star=9, blocks=[0, 1, 0, 13, 15], verified=1431556, unresolved=0, limit_reached=false, first_unresolved=None, seconds=8.735
+star=13, blocks=[0, 1, 4, 5, 15], verified=2519582, unresolved=0, limit_reached=false, first_unresolved=None, seconds=15.048
+star=17, blocks=[0, 1, 5, 6, 13], verified=6906302, unresolved=0, limit_reached=false, first_unresolved=None, seconds=44.271
+star=21, blocks=[0, 2, 0, 13, 15], verified=958601, unresolved=0, limit_reached=false, first_unresolved=None, seconds=5.291
+star=25, blocks=[0, 2, 4, 5, 15], verified=1673368, unresolved=0, limit_reached=false, first_unresolved=None, seconds=9.969
+star=29, blocks=[0, 2, 5, 6, 13], verified=4599372, unresolved=0, limit_reached=false, first_unresolved=None, seconds=30.636
+star=33, blocks=[0, 3, 0, 12, 15], verified=728658, unresolved=0, limit_reached=false, first_unresolved=None, seconds=4.079
+star=37, blocks=[0, 3, 4, 4, 15], verified=1313606, unresolved=0, limit_reached=false, first_unresolved=None, seconds=8.652
+star=41, blocks=[0, 3, 5, 5, 12], verified=1162596, unresolved=0, limit_reached=false, first_unresolved=None, seconds=7.044
+star=45, blocks=[4, 1, 0, 6, 15], verified=2058374, unresolved=0, limit_reached=false, first_unresolved=None, seconds=12.273
+star=49, blocks=[4, 1, 1, 6, 13], verified=10309160, unresolved=0, limit_reached=false, first_unresolved=None, seconds=67.010
+star=53, blocks=[4, 1, 5, 5, 5], verified=740042, unresolved=0, limit_reached=false, first_unresolved=None, seconds=5.480
+star=57, blocks=[4, 2, 0, 5, 15], verified=921806, unresolved=0, limit_reached=false, first_unresolved=None, seconds=5.508
+star=61, blocks=[4, 2, 1, 5, 13], verified=4599372, unresolved=0, limit_reached=false, first_unresolved=None, seconds=28.813
+star=65, blocks=[4, 2, 3, 5, 12], verified=1751798, unresolved=0, limit_reached=false, first_unresolved=None, seconds=10.355
+star=69, blocks=[4, 2, 5, 5, 5], verified=489133, unresolved=0, limit_reached=false, first_unresolved=None, seconds=3.226
+star=73, blocks=[4, 3, 0, 4, 15], verified=1439586, unresolved=0, limit_reached=false, first_unresolved=None, seconds=8.692
+star=77, blocks=[4, 3, 1, 4, 13], verified=7180284, unresolved=0, limit_reached=false, first_unresolved=None, seconds=42.469
+star=81, blocks=[4, 3, 4, 4, 7], verified=3598678, unresolved=0, limit_reached=false, first_unresolved=None, seconds=22.193
+star=85, blocks=[8, 2, 0, 5, 15], verified=613488, unresolved=0, limit_reached=false, first_unresolved=None, seconds=3.497
+star=89, blocks=[8, 2, 1, 5, 13], verified=3042378, unresolved=0, limit_reached=false, first_unresolved=None, seconds=18.536
+star=93, blocks=[8, 2, 3, 6, 12], verified=1765408, unresolved=0, limit_reached=false, first_unresolved=None, seconds=11.929
+star=97, blocks=[8, 2, 6, 6, 6], verified=1111520, unresolved=0, limit_reached=false, first_unresolved=None, seconds=7.427
+star=101, blocks=[8, 3, 0, 7, 12], verified=1335221, unresolved=0, limit_reached=false, first_unresolved=None, seconds=7.302
+star=105, blocks=[8, 3, 3, 4, 12], verified=1826474, unresolved=0, limit_reached=false, first_unresolved=None, seconds=10.284
+star=109, blocks=[8, 3, 4, 6, 6], verified=3453904, unresolved=0, limit_reached=false, first_unresolved=None, seconds=23.209
+star=113, blocks=[12, 3, 0, 5, 5], verified=878200, unresolved=0, limit_reached=false, first_unresolved=None, seconds=5.459
+star=117, blocks=[12, 3, 1, 4, 5], verified=4786856, unresolved=0, limit_reached=false, first_unresolved=None, seconds=30.364
+total_seconds=489.539

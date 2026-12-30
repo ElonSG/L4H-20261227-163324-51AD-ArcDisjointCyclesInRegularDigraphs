@@ -11,22 +11,24 @@ lake_env=$(CDPATH='' cd -- "$1" && pwd -P)
 (cd "$lake_env" && shasum -a 256 -c "$bundle/environment.sha256")
 mkdir "$2"
 work=$(CDPATH='' cd -- "$2" && pwd -P)
-cp "$bundle"/lean/DenseTriangle.lean "$work/"
+cp "$bundle"/lean/DenseTriangle.lean "$bundle"/lean/DigonTopology.lean "$work/"
 
 cd "$lake_env"
 lake env sh -ec '
   cd "$1"
   export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
-  lean --root="$1" --trust=0 -j1 -DwarningAsError=true -o DenseTriangle.olean \
-    DenseTriangle.lean > DenseTriangle.compile.log 2>&1 || {
-    rc=$?
-    cat DenseTriangle.compile.log >&2
-    exit "$rc"
-  }
-  leanchecker -v DenseTriangle > DenseTriangle.replay.log 2>&1 || {
-    rc=$?
-    cat DenseTriangle.replay.log >&2
-    exit "$rc"
-  }
-  cat DenseTriangle.compile.log DenseTriangle.replay.log
+  for module in DenseTriangle DigonTopology; do
+    lean --root="$1" --trust=0 -j1 -DwarningAsError=true -o "$module.olean" \
+      "$module.lean" > "$module.compile.log" 2>&1 || {
+      rc=$?
+      cat "$module.compile.log" >&2
+      exit "$rc"
+    }
+    leanchecker -v "$module" > "$module.replay.log" 2>&1 || {
+      rc=$?
+      cat "$module.replay.log" >&2
+      exit "$rc"
+    }
+    cat "$module.compile.log" "$module.replay.log"
+  done
 ' sh "$work"
