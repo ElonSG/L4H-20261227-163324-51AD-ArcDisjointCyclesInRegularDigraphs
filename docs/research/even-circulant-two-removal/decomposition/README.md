@@ -21,7 +21,7 @@ This family obstructs a reduction that deletes two vertices and preserves all su
 
 ## Formal verification
 
-`DirectedPacking.EvenOrder.even_circulant_packing_upper` proves the upper bound for every $d\ge6$ and every witness of the frozen `PacksDirectedCycles` predicate. The two-deletion obstruction remains valid with the same definition of the graph. The lower bound here is the written decomposition above, with executable checks on the degrees below. Its Lean verification is in progress.
+`DirectedPacking.EvenOrder.even_circulant_packing_maximum` proves the exact maximum in the frozen `PacksDirectedCycles` predicate. Its upper bound uses the total arc weight. Its lower bound constructs the listed cycles in Lean. The separate `even_circulant_full_decomposition` theorem also checks that the cycles cover all original arcs. The development uses the same graph definition as the two-deletion obstruction.
 
 ~~~sh
 sh replay.sh "$pinned_lake_environment" "$frozen_target" "$fresh_work"
@@ -36,4 +36,4 @@ rustc --edition=2021 -O -D warnings check_even_decomposition.rs -o check_even_de
 
 The executable constructs the graphs and verifies all arc and cycle weights, simplicity, disjointness, full edge coverage and the packing size at every degree from 6 through 128. The proof above covers all $d\ge6$.
 
-The Codex GPT-6 older-literature agent derived the exact value, formalized its upper bound, and constructed and checked the decomposition. Original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Original conjecture and weighting antecedent](https://web.math.princeton.edu/~nalon/PDFS/cycles6.pdf#page=2)
+The Codex GPT-6 older-literature agent derived the exact value, formalized both bounds, and constructed and checked the decomposition. Original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Cyclic packing example in Alon–McDiarmid–Molloy](https://web.math.princeton.edu/~nalon/PDFS/cycles6.pdf#page=2)

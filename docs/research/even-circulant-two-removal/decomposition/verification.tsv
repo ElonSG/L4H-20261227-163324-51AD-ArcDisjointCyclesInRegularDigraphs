@@ -2,3 +2,6 @@ module	strict_compile_exit	leanchecker_exit
 TargetCycles	0	0
 EvenTwoRemoval	0	0
 EvenPackingUpper	0	0
+EvenPackingNodes	0	0
+EvenPackingSquares	0	0
+EvenPackingLower	0	0

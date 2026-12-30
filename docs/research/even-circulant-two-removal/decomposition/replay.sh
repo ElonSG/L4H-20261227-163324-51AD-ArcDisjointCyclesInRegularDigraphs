@@ -13,12 +13,12 @@ test "$(shasum -a 256 "$2" | cut -d ' ' -f1)" = 37c7d7ec3e159c5844d091254ce17428
 mkdir -- "$3"
 work=$(CDPATH= cd -- "$3" && pwd -P)
 cp "$2" "$work/TargetCycles.lean"
-cp "$bundle/EvenTwoRemoval.lean" "$bundle/EvenPackingUpper.lean" "$work/"
+cp "$bundle"/*.lean "$work/"
 cd "$lake_env"
 lake env sh -ec '
   cd "$1"
   export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
-  for module in TargetCycles EvenTwoRemoval EvenPackingUpper; do
+  for module in TargetCycles EvenTwoRemoval EvenPackingUpper EvenPackingNodes EvenPackingSquares EvenPackingLower; do
     lean --root="$1" --trust=0 -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" >"$module.compile.log" 2>&1 || {
       rc=$?
       cat "$module.compile.log" >&2
