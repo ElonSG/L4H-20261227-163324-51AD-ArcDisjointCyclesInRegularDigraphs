@@ -1,0 +1,4 @@
+acyclic graphs checked=32768, girth-five realizations=0
+five-cycle graphs checked=243, girth-five realizations=0
+bare six-cycle realizations=0
+girth-five realizations at 25 or more arcs=0

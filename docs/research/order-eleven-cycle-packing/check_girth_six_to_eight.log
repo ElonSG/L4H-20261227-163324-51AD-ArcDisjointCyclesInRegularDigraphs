@@ -1,0 +1,13 @@
+girth=6, topologically ordered DAGs: 1024
+bound on all original arcs: 26, tied DAGs 2
+girth=6, target=23, realized=0
+girth=6, topologically ordered DAGs: 1024
+bound on all original arcs: 26, tied DAGs 2
+girth=6, target=22, realized=6
+girth=7, topologically ordered DAGs: 64
+bound on all original arcs: 22, tied DAGs 3
+girth=7, target=22, realized=0
+girth=8, topologically ordered DAGs: 8
+bound on all original arcs: 18, tied DAGs 3
+girth=8, target=19, realized=0
+residual extension counts: Counts { residuals: 6, four_cycle_extensions: 1320, triangle_free_extensions: 0 }

@@ -1,0 +1,24 @@
+digons=3, matching replacement
+arcs=49, triangle=[0, 3, 8], degree-five vertices=5->4
+arcs=46, triangle=[0, 4, 7], degree-five vertices=4->3
+arcs=43, triangle=[1, 4, 8], degree-five vertices=3->3
+arcs=40, triangle=[0, 5, 9], degree-five vertices=3->1
+arcs=37, triangle=[1, 5, 10], degree-five vertices=1->0
+packing lengths=[2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 10]
+digons=2, switch step=31
+arcs=51, triangle=[2, 3, 8], degree-five vertices=7->6
+arcs=48, triangle=[0, 3, 7], degree-five vertices=6->5
+arcs=45, triangle=[0, 2, 6], degree-five vertices=5->4
+arcs=42, triangle=[0, 4, 8], degree-five vertices=4->3
+arcs=39, triangle=[0, 5, 10], degree-five vertices=3->2
+arcs=36, triangle=[1, 4, 7], degree-five vertices=2->1
+arcs=33, triangle=[1, 5, 8], degree-five vertices=1->1
+packing lengths=[2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 7, 7]
+digons=4, switch step=55
+arcs=47, triangle=[0, 1, 6], degree-five vertices=5->3
+arcs=44, triangle=[0, 3, 7], degree-five vertices=3->2
+arcs=41, triangle=[0, 4, 9], degree-five vertices=2->0
+packing lengths=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 9]
+digons=5, switch step=62
+arcs=45, triangle=[0, 3, 6], degree-five vertices=3->2
+packing lengths=[2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 5, 6]
