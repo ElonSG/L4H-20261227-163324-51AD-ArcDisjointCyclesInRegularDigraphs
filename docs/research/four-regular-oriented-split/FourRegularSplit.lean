@@ -90,7 +90,7 @@ private theorem reduce_shore (v : V)
   · rw [hEq x hx, erase_insert hTv]
     exact hT
 
-private theorem blocked_alternatives
+theorem blocked_alternatives
     (hLoop : ∀ x, ¬ A x x)
     (hOut : ∀ a, (outNeighbors A a).card = 4)
     (hIn : ∀ a, (inNeighbors A a).card = 4)
@@ -102,7 +102,7 @@ private theorem blocked_alternatives
   · exact Or.inr (reduce_shore (fun x y => A y x) v hLoop hIn T S hT hS
       (by omega) (fun b hb a ha => hST a ha b hb) h)
 
-private theorem blocks_at_twin (hAsym : ∀ a b, A a b → ¬ A b a)
+theorem twin_blocks_reverse (hLoop : ∀ v, ¬ A v v)
     {x y : V} (hd : x ≠ y) (ht : outNeighbors A x = outNeighbors A y)
     (h : LeftBlock (fun a b => A b a) x) : False := by
   obtain ⟨a, _, _, _, hx, hs⟩ := h
@@ -115,7 +115,7 @@ private theorem blocks_at_twin (hAsym : ∀ a b, A a b → ¬ A b a)
     (hs (mem_erase.mpr ⟨hd.symm, mem_filter.mpr ⟨mem_univ _,hya⟩⟩))).2
   have hxx : A x x := (mem_filter.mp
     (show x ∈ outNeighbors A x from ht.symm ▸ mem_filter.mpr ⟨mem_univ _,hyx⟩)).2
-  exact hAsym x x hxx hxx
+  exact hLoop x hxx
 
 private theorem no_left_blocks_if_all_blocked
     (hAsym : ∀ a b, A a b → ¬ A b a)
@@ -129,9 +129,9 @@ private theorem no_left_blocks_if_all_blocked
     v.property
   choose a b hab heq hv hrest using hChoice
   have hA (v : B) : LeftBlock A (a v) :=
-    (hBoth (a v)).resolve_right (blocks_at_twin A hAsym (hab v) (heq v))
+    (hBoth (a v)).resolve_right (twin_blocks_reverse A (fun v h => hAsym v v h h) (hab v) (heq v))
   have hB (v : B) : LeftBlock A (b v) :=
-    (hBoth (b v)).resolve_right (blocks_at_twin A hAsym (hab v).symm (heq v).symm)
+    (hBoth (b v)).resolve_right (twin_blocks_reverse A (fun v h => hAsym v v h h) (hab v).symm (heq v).symm)
   let f : B → B := fun v => ⟨a v, hA v⟩
   have hUnique (v u : B) (he : outNeighbors A (a v) = outNeighbors A (a u)) : v = u := by
     apply Subtype.ext

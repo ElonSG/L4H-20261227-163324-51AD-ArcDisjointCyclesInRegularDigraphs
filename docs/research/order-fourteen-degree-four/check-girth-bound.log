@@ -1,0 +1,4 @@
+girth=8, topologically ordered DAGs: 32768
+bound on all original arcs: 33, tied DAGs 3
+girth=9, topologically ordered DAGs: 1024
+bound on all original arcs: 29, tied DAGs 2

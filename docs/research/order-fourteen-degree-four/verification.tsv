@@ -1,0 +1,4 @@
+entry	compile_exit	replay_exit
+FourRegularSplit	0	0
+SparseDigons	0	0
+check_girth_bound	0	0

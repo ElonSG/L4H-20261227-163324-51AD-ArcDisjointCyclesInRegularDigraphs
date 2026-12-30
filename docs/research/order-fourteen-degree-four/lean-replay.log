@@ -1,0 +1,6 @@
+'DirectedPacking.Four.exists_split_vertex_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Four.split_preserves_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourRegularSplit
+'DirectedPacking.Four.exists_ordinary_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.Four.fourteen_ordinary_split_to_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SparseDigons
