@@ -1,0 +1,6 @@
+case	solver_seconds	solver_exit	clauses	certificate_actions	lean_result
+four-6-0	0.04	20	20483	7852	verified
+four-7-0	0.02	20	22461	7501	verified
+six-3-36	3.63	20	463748	232851	verified
+six-4-36	1.98	20	475691	122791	verified
+six-5-36	0.68	20	490576	64139	verified

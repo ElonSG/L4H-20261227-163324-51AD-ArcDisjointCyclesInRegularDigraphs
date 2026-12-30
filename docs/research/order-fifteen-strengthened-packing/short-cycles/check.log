@@ -1,0 +1,3 @@
+girth=8, topologically ordered DAGs: 2097152
+bound on all original arcs: 39, tied DAGs 6
+target=36, outside graphs tried exactly=3720, crossing size pairs tried exactly=4142, realized graphs=0
