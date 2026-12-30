@@ -1,0 +1,6 @@
+acyclic graphs checked=268435456, girth-five realizations=0
+outside shortest cycle length=5, possible orientations=387420489, realized=0
+outside shortest cycle length=6, possible orientations=1594323, realized=0
+outside shortest cycle length=7, possible orientations=2187, realized=0
+outside shortest cycle length=8, possible orientations=1, realized=0
+girth-five realizations at 40 or more arcs=0

@@ -1,0 +1,10 @@
+girth=6, topologically ordered DAGs: 2097152
+bound on all original arcs: 37, tied DAGs 6
+target=31, outside graphs tried exactly=61501, crossing size pairs tried exactly=115955, realized graphs=0
+girth=7, topologically ordered DAGs: 32768
+bound on all original arcs: 32, tied DAGs 3
+target=31, outside graphs tried exactly=56, crossing size pairs tried exactly=56, realized graphs=0
+girth=8, topologically ordered DAGs: 1024
+bound on all original arcs: 28, tied DAGs 2
+target=31, outside graphs tried exactly=0, crossing size pairs tried exactly=0, realized graphs=0
+cyclic exteriors at girth 6, 730 patterns, realized graphs=0
