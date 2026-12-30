@@ -1,0 +1,21 @@
+Order 16, with a target of 42 arcs
+girth=9, topologically ordered DAGs: 2097152
+bound on all original arcs: 40, tied DAGs 6
+girth=10, topologically ordered DAGs: 32768
+bound on all original arcs: 35, tied DAGs 3
+girth=11, topologically ordered DAGs: 1024
+bound on all original arcs: 31, tied DAGs 2
+Order 17, with a target of 44 arcs
+girth=10, topologically ordered DAGs: 2097152
+bound on all original arcs: 41, tied DAGs 6
+girth=11, topologically ordered DAGs: 32768
+bound on all original arcs: 36, tied DAGs 3
+girth=12, topologically ordered DAGs: 1024
+bound on all original arcs: 32, tied DAGs 2
+Order 18, with a target of 47 arcs
+girth=11, topologically ordered DAGs: 2097152
+bound on all original arcs: 42, tied DAGs 6
+girth=12, topologically ordered DAGs: 32768
+bound on all original arcs: 37, tied DAGs 3
+girth=13, topologically ordered DAGs: 1024
+bound on all original arcs: 33, tied DAGs 2
