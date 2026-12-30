@@ -1,6 +1,33 @@
-# Cycle packing on twelve vertices with at least six digons
+# Cycle packing on twelve vertices with at least five digons
 
-A loopless 5-regular digraph on twelve vertices without parallel arcs contains at least fifteen arc-disjoint simple directed cycles if it has at least six digons. A digon is an unordered pair carrying an arc in each direction. Removing its two arcs for each of the $b$ digons leaves a balanced oriented graph $H$ with $60-2b$ arcs. A balanced graph has equal incoming and outgoing degrees at every vertex. It suffices to find $15-b$ arc-disjoint cycles in $H$.
+A loopless 5-regular digraph on twelve vertices without parallel arcs contains at least fifteen arc-disjoint simple directed cycles if it has at least five digons. A digon is an unordered pair carrying an arc in each direction. Removing its two arcs for each of the $b$ digons leaves a balanced oriented graph $H$ with $60-2b$ arcs. A balanced graph has equal incoming and outgoing degrees at every vertex. It suffices to find $15-b$ arc-disjoint cycles in $H$.
+
+## A directed triangle at forty-nine arcs
+
+A balanced oriented graph on twelve vertices has degrees at most five. If it has at least 49 arcs, some vertex $v$ has indegree and outdegree five. Let $S$ be its five in-neighbors, $T$ its five out-neighbors, and $w$ the one remaining vertex. If there is no directed triangle, no arc runs from $T$ to $S$. The total indegree on $S$ is at most $\binom52+5=15$, from internal arcs of $S$ and arcs from $w$. The total outdegree on $T$ is at most 15 by the reverse count. Adding the common indegree and outdegree at each of $v$ and $w$ gives a total arc bound of $15+15+5+5=40$, a contradiction.
+
+The next count also gives a quantitative lower bound on the number of directed triangles.
+
+Apply the missing-pair count from the nine-vertex analysis to a balanced oriented graph on twelve vertices. Let $m$ count arcs and let $F$ be the undirected graph of missing pairs. Write $M=66-m$ for the number of missing pairs, $h_v$ for the degree of $v$ in $F$, $Q=\sum_v h_v^2$, and $t$ for the number of triangles in $F$. The indegree and outdegree at $v$ are both $(11-h_v)/2$, so every $h_v$ is positive and odd. [Nine-vertex analysis by loning](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8206743356)
+
+By inclusion-exclusion, the number of triples with all three pairs present is
+
+$$
+\binom{12}{3}-10M+\sum_v\binom{h_v}{2}-t.
+$$
+
+Every transitive triple contributes to the count of pairs of arcs leaving its source. If $T$ denotes the number of directed triangles, subtracting this count gives
+
+$$
+T\ge\binom{12}{3}-10M+\sum_v\binom{h_v}{2}-t
+ -\sum_v\binom{(11-h_v)/2}{2}
+=\frac{143}{2}-6M+\frac{3Q}{8}-t
+\ge\frac{143}{2}-\frac{17M}{3}+\frac{5Q}{24}.
+$$
+
+The last inequality uses $3t\le\sum_v\binom{h_v}{2}=(Q-2M)/2$. Since $h_v$ is positive and odd, $(h_v-1)(h_v-3)\ge0$, so $Q\ge8M-36$. This yields $T\ge64-4M$. The bound is positive for $m\ge51$.
+
+For $m=50$, equality $T=0$ would force equality in both bounds: $h_v\in\{1,3\}$ for every $v$, and every pair of neighbors of any vertex of $F$ adjacent in $F$. With $\sum_v h_v=32$, ten vertices have degree three and two have degree one. The closed-neighborhood property makes every connected component of $F$ a clique: a shortest path of length two or more could be shortened across its first two edges. Each degree-three vertex therefore belongs to a four-vertex clique component. The number of degree-three vertices would be a multiple of four, contradicting ten. Hence $m\ge50$ always gives a directed triangle.
 
 ## Counting arcs around a shortest cycle
 
@@ -18,7 +45,7 @@ $$
 
 arcs. The values for $g=7,8,9,10,11,12$ are $37,26,21,17,14,12$. Thus at least 38 arcs force a cycle of length at most six, and at least 27 arcs force a cycle of length at most seven.
 
-For $g=5,6,7$, write $X$ for the vertices outside $C$. The induced graph on $X$ and the crossing neighborhoods at its vertices determine the full graph because $C$ has no chords. At each $x\in X$, let $A_x$ consist of the vertices of $C$ with arcs into $x$, and let $B_x$ consist of the vertices of $C$ receiving arcs from $x$. Their size difference is $d_X^+(x)-d_X^-(x)$ by balance at $x$.
+For $g=5,6,7$, use the shortest-cycle representation from the nine-vertex analysis and write $X$ for the vertices outside $C$. The induced graph on $X$ and the crossing neighborhoods at its vertices determine the full graph because $C$ has no chords. At each $x\in X$, let $A_x$ consist of the vertices of $C$ with arcs into $x$, and let $B_x$ consist of the vertices of $C$ receiving arcs from $x$. Their size difference is $d_X^+(x)-d_X^-(x)$ by balance at $x$. [Nine-vertex shortest-cycle replay by loning](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8206743356)
 
 Suppose an outside directed path from $x$ to $y$ has length $\ell$ with $\ell+2<g$. The length-zero path from $x$ to itself is included. Each $a\in A_x$ and $b\in B_y$ connects $a$ to $b$ through $X$ with $\ell+2$ arcs. The endpoints must be distinct, since equal endpoints give a shorter directed cycle. Their forward distance on $C$ is at most $\ell+2$, since otherwise the return path on $C$ closes a shorter cycle. The replays enumerate all disjoint nonempty sets $A_x,B_y$ on a labeled cycle of length five, six or seven meeting this distance condition. They verify that the combined size is at most $\ell+3$. In particular, at a vertex with both types of crossing arc the combined size is at most three.
 
@@ -66,6 +93,7 @@ Deleting a simple directed cycle leaves a balanced oriented graph on the same ve
 
 | Digons $b$ | Initial residual arcs | Deleted cycle lengths at most | Remaining arcs at least | Cycles in the final remainder |
 | ---: | ---: | :--- | ---: | ---: |
+| 5 | 50 | $3,4,4,4,5,5$ | 25 | 4 |
 | 6 | 48 | $4,4,4,5,5$ | 26 | 4 |
 | 7 | 46 | $5,5,5,5$ | 26 | 4 |
 | 8 | 44 | $6,6,7$ | 25 | 4 |
@@ -74,7 +102,7 @@ Deleting a simple directed cycle leaves a balanced oriented graph on the same ve
 
 For $11\le b\le14$ any cycle decomposition uses at least $\lceil (60-2b)/12\rceil$ cycles, since no simple cycle is longer than twelve. This is at least $15-b$ at each of those four values. For $b\ge15$ the digons already suffice. Including the removed digons yields fifteen cycles or more in every stated case.
 
-This proves the twelve-vertex degree-five case with at least six digons. The cases with at most five digons remain open in this analysis.
+This proves the twelve-vertex degree-five case with at least five digons. The cases with at most four digons remain open in this analysis.
 
 ## Executable checks and related literature
 
@@ -82,7 +110,7 @@ This proves the twelve-vertex degree-five case with at least six digons. The cas
 sh replay.sh "$fresh_work"
 ~~~
 
-The two finite shortest-cycle enumerations prove the stated bounds for girth five through seven. The third replay exhausts the disjoint mixed crossing-neighborhood patterns on cycle lengths seven through twelve, checks the local reconnection on examples with two to six cycles, and validates arc partitions in nine independently constructed 5-regular graphs with six through fourteen digons. These examples illustrate the general argument. [Girth five](check_girth_five.rs) · [Girth six and seven](check_girth_six_seven.rs) · [Examples](check_twelve.rs) · [Observed exits](verification.tsv)
+The two finite shortest-cycle enumerations prove the stated bounds for girth five through seven. The third replay exhausts the disjoint mixed crossing-neighborhood patterns on cycle lengths seven through twelve, checks the local reconnection on examples with two to six cycles, and validates arc partitions in ten independently constructed 5-regular graphs with five through fourteen digons. Its b=5 example checks the missing-pair counts and the resulting triangle inequality against the numbers obtained from all triples. These examples illustrate the general argument. [Girth five](check_girth_five.rs) · [Girth six and seven](check_girth_six_seven.rs) · [Examples](check_twelve.rs) · [Observed exits](verification.tsv)
 
 Alon, McDiarmid and Molloy pose the unrestricted bound as Conjecture 1. Huang et al. give the general girth bound $6n^2/m$ for Eulerian digraphs in Corollary 1.3. The degree-and-chord count here instead uses twelve vertices and the absence of digons after deletion. Bessy et al. use a different chord argument in Theorem 11 to shorten a prescribed packing in a tournament. [Alon–McDiarmid–Molloy](https://web.math.princeton.edu/~nalon/PDFS/cycles6.pdf#page=1) · [Huang et al.](https://arxiv.org/pdf/1202.2602v1) · [Bessy et al.](https://hal-lirmm.ccsd.cnrs.fr/lirmm-03271568v1/document)
 

@@ -165,17 +165,89 @@ fn verify_regular(graph: &Graph) {
     }
 }
 
+fn check_triangle_bound_at_fifty_arcs(graph: &Graph) {
+    let mut degrees = [0usize; N];
+    let mut arcs = 0;
+    let mut missing_pairs = 0;
+    for a in 0..N {
+        for b in a + 1..N {
+            assert!(!(graph[a][b] && graph[b][a]));
+            if graph[a][b] || graph[b][a] {
+                arcs += 1;
+            } else {
+                missing_pairs += 1;
+                degrees[a] += 1;
+                degrees[b] += 1;
+            }
+        }
+    }
+    assert_eq!((arcs, missing_pairs), (50, 16));
+    let mut complete_triples = 0;
+    let mut missing_triangles = 0;
+    let mut directed_triangles = 0;
+    for a in 0..N {
+        for b in a + 1..N {
+            for c in b + 1..N {
+                let present = [(a, b), (a, c), (b, c)]
+                    .iter()
+                    .filter(|&&(u, v)| graph[u][v] || graph[v][u])
+                    .count();
+                complete_triples += usize::from(present == 3);
+                missing_triangles += usize::from(present == 0);
+                if (graph[a][b] && graph[b][c] && graph[c][a])
+                    || (graph[b][a] && graph[c][b] && graph[a][c])
+                {
+                    directed_triangles += 1;
+                }
+            }
+        }
+    }
+    let q: usize = degrees.iter().map(|&d| d * d).sum();
+    let wedges: usize = degrees.iter().map(|&d| d * (d - 1) / 2).sum();
+    let outgoing_pairs: usize = degrees
+        .iter()
+        .map(|&d| {
+            let out = (11 - d) / 2;
+            out * out.saturating_sub(1) / 2
+        })
+        .sum();
+    assert!(degrees.iter().all(|&d| d >= 1 && d % 2 == 1));
+    assert_eq!(
+        complete_triples + 10 * missing_pairs + missing_triangles,
+        220 + wedges
+    );
+    assert!(directed_triangles + outgoing_pairs >= complete_triples);
+    assert!(3 * missing_triangles <= wedges);
+    assert!(q + 36 >= 8 * missing_pairs);
+    assert!(24 * directed_triangles + 136 * missing_pairs >= 1716 + 5 * q);
+    assert!(directed_triangles > 0);
+    println!(
+        "fifty arcs, missing squares={q}, missing triangles={missing_triangles}, complete triples={complete_triples}, directed triangles={directed_triangles}"
+    );
+}
+
 fn verify_regular_examples() {
     let mut graph = [[false; N]; N];
     for a in 0..N {
-        for shift in 1..=DEGREE {
+        for shift in [1, 2, 3, 4, 6] {
             graph[a][(a + shift) % N] = true;
         }
     }
+    graph[0][6] = false;
+    graph[1][5] = false;
+    graph[0][5] = true;
+    graph[1][6] = true;
+    verify_regular(&graph);
+    let residual = std::array::from_fn(|a| std::array::from_fn(|b| graph[a][b] && !graph[b][a]));
+    let residual_arcs = residual.iter().flatten().filter(|&&arc| arc).count();
+    assert_eq!(residual_arcs, N * DEGREE - 10);
+    check_triangle_bound_at_fifty_arcs(&residual);
+    let cycles = pack_snapshot(&graph);
+    assert!(cycles.len() >= 15);
+    let mut snapshots = BTreeMap::from([(5, (0, cycles.iter().map(Vec::len).collect::<Vec<_>>()))]);
     let mut random = 0x51AD_0012_u64;
-    let mut snapshots = BTreeMap::new();
     let mut switches = 0;
-    while snapshots.len() < 9 && switches < 100_000 {
+    while snapshots.len() < 10 && switches < 100_000 {
         switches += 1;
         let [a, b, c, d] = std::array::from_fn(|_| next_vertex(&mut random));
         if a != b
@@ -203,7 +275,7 @@ fn verify_regular_examples() {
             }
         }
     }
-    assert_eq!(snapshots.len(), 9);
+    assert_eq!(snapshots.len(), 10);
     for (digons, (step, lengths)) in snapshots {
         println!("digons={digons}, first step={step}, packing lengths={lengths:?}");
     }
