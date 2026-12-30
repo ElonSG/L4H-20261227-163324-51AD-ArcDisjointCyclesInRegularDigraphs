@@ -1,0 +1,2 @@
+'DirectedPacking.at_most_two_centers_for_ordered_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveTightReduction.bound_of_shore_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
