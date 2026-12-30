@@ -1,0 +1,7 @@
+acyclic graphs checked=268435456, girth-five realizations=0
+outside cycle length=5, checked orientations=7634303, realized=2100
+outside cycle length=6, checked orientations=90423, realized=120
+outside cycle length=7, checked orientations=479, realized=0
+outside cycle length=8, checked orientations=1, realized=0
+girth-five realizations at 36 or more arcs=2220
+minimum packing bound=6

@@ -1,8 +1,8 @@
 # Cycle-packing bounds on thirteen vertices
 
-Every loopless 4-regular digraph on thirteen vertices without parallel arcs has ten arc-disjoint simple directed cycles if it has a digon or a directed triangle. The loopless complement transfers the result to the corresponding 8-regular digraphs with at least one digon in their 4-regular complement or a directed triangle in that complement. The remaining degree-four case is an oriented graph without directed triangles.
+Every loopless 4-regular digraph on thirteen vertices without parallel arcs has ten arc-disjoint simple directed cycles. The loopless complement transfers the result to 36 cycles in every 8-regular digraph on thirteen vertices.
 
-The same bounds give fifteen cycles at degree five when there are at least four digons and 21 cycles at degree six when there are at least ten digons.
+The same bounds give fifteen cycles at degree five when there are at least four digons and 21 cycles at degree six when there are at least nine digons.
 
 ## Short cycles in balanced oriented graphs
 
@@ -18,29 +18,32 @@ The 40-arc threshold is sharp. On thirteen vertices take all cyclic increments o
 
 ## Packing and degree four
 
-The local reconnection argument for a maximum cycle decomposition gives three cycles at 20 arcs and four at 27 arcs on thirteen vertices. With just two cycles, the number of degree-two vertices cannot exceed the number of degree-one vertices, giving at most $\lfloor3\cdot13/2\rfloor=19$ arcs. With just three, degree-three vertices are no more numerous than degree-one vertices, giving at most 26 arcs. Hence 32 arcs give five cycles by deleting one cycle of length at most five, and 37 arcs give six by applying the same observation twice. [Earlier local reconnection argument](../order-twelve-many-digons/README.md#a-local-obstruction-in-a-maximum-decomposition)
+The local reconnection argument for a maximum cycle decomposition gives three cycles at 20 arcs and four at 27 arcs on thirteen vertices. With just two cycles, the number of degree-two vertices cannot exceed the number of degree-one vertices, giving at most $\lfloor3\cdot13/2\rfloor=19$ arcs. With just three, degree-three vertices are no more numerous than degree-one vertices, giving at most 26 arcs. Hence 32 arcs give five cycles by deleting one cycle of length at most five. [Earlier local reconnection argument](../order-twelve-many-digons/README.md#a-local-obstruction-in-a-maximum-decomposition)
+
+At least 36 arcs give six cycles. A cycle of length at most four leaves at least 32 arcs. Girth at least six allows fewer than 31 arcs, by the earlier bounds. For girth five the executable enumerates all crossing sets at 36 or more arcs and checks an arc decomposition with at least six cycles in each of 2,220 labeled realizations. The search repeatedly chooses its first remaining arc and tries the simple cycles through it. Every full decomposition uses that arc, and completing a chosen cycle leaves a balanced residual graph. Branches with fewer than five arcs available per required cycle can be discarded because girth is five.
+
+The finite enumeration keeps every cyclic outside assignment without a short closed walk. It skips a proposed arc exactly when the current outside graph has a path of length at most three from its head to its tail. Such an arc closes a cycle of length at most four. A possible valid final graph cannot pass through a prefix with such a cycle. The acyclic outside search visits all $2^{28}$ forward arc sets by Gray code. The zero arc set has no chance of reaching 36 total arcs, as each of the eight outside vertices then has at most two crossing arcs. The two independent search orders at thresholds 35 and 36 recovered the same 2,220 actual realizations and the same six-cycle guarantee.
 
 If there are $b$ digons, removing them leaves $52-2b$ arcs.
 
 | $b$ | Initial residual arcs | Short cycles deleted | Remaining arcs | Further cycles required |
 | ---: | ---: | ---: | ---: | ---: |
+| 0 | 52 | 4 | 36 | 6 |
 | 1 | 50 | 3 | 38 | 6 |
 | 2 | 48 | 3 | 36 | 5 |
 | 3 | 46 | 2 | 38 | 5 |
 | 4 | 44 | 1 | 40 | 5 |
 | 5–9 | 42–34 | 0 | 42–34 | At most 5 |
 
-Each short cycle in the table has length at most four. The last deletion in each row starts at 40 or more arcs. If $b\ge10$ the digons suffice. If $b=0$ and the graph has a triangle, remove one and then take three cycles of length at most four from the 49 arcs left. This leaves at least 37 arcs and gives another six cycles.
-
-The degree-four and degree-eight bounds are therefore established on the stated subfamilies. The increment set $\{1,2,3,4\}$ modulo thirteen gives an oriented 4-regular graph without a triangle, showing that the remaining case is nonempty.
+Each short cycle in the table has length at most four. The last deletion in each row starts at 40 or more arcs. If $b\ge10$ the digons suffice. In particular the increment set $\{1,2,3,4\}$ modulo thirteen gives an oriented 4-regular graph without a triangle, and the zero-digon argument applies to it.
 
 ## Degree five with at least four digons
 
 With $b$ digons the residual arc count is $65-2b$. For $4\le b\le9$, delete $9-b$ cycles of length at most four. When at least one deletion is needed, the last starts with at least $33+2b\ge41$ arcs. At least $29+2b\ge37$ arcs remain and give six further cycles. For $10\le b\le14$ the residual arc count is at least 37, giving six cycles and hence at least the required $15-b$. With at least fifteen digons use the digons.
 
-## Degree six with at least ten digons
+## Degree six with at least nine digons
 
-With $b$ digons the residual arc count is $78-2b$. For $10\le b\le15$, delete $15-b$ cycles of length at most four. When at least one deletion is required, the last starts with at least $22+2b\ge42$ arcs. The remainder has at least $18+2b\ge38$ arcs and gives six further cycles. For $16\le b\le20$ the residual arc count is at least 38 and gives six cycles. With at least 21 digons use the digons. The case of zero digons is the regular tournament case already proved via the degree-six split. [Thirteen-vertex tournament bound](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8229180508)
+With $b$ digons the residual arc count is $78-2b$. For $9\le b\le15$, delete $15-b$ cycles of length at most four. When at least one deletion is required, the last starts with at least $22+2b\ge40$ arcs. The remainder has at least $18+2b\ge36$ arcs and gives six further cycles. For $16\le b\le20$ the residual arc count is at least 38 and gives six cycles. With at least 21 digons use the digons. The case of zero digons is the regular tournament case already proved via the degree-six split. [Thirteen-vertex tournament bound](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8229180508)
 
 ## Verification
 

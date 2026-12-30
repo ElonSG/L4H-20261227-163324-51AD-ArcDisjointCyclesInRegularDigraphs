@@ -9,7 +9,7 @@ source_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
 mkdir "$1"
 destination=$(CDPATH='' cd -- "$1" && pwd -P)
 printf 'program\tcompile_exit\treplay_exit\n' >"$destination/verification.tsv"
-for program in replay_girth_five replay_girth_six_to_eight; do
+for program in replay_girth_five replay_girth_six_to_eight verify_six_at_36; do
   compile_exit=0
   rustc --edition=2021 -O -D warnings "$source_dir/$program.rs" \
     -o "$destination/$program" >"$destination/$program.compile.log" 2>&1 || compile_exit=$?
