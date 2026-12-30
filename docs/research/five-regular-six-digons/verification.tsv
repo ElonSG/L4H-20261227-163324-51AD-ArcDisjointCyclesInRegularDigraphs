@@ -1,0 +1,10 @@
+order-threshold-maximum-degree-length	solver_exit	clauses	certificate_actions	lean_result
+16-63-4-5	20	75660	220865	verified
+16-63-5-5	20	77843	161246	verified
+17-67-4-6	20	94932	359318	verified
+17-67-5-6	20	97415	319998	verified
+18-72-4-6	20	114069	1059073	verified
+18-72-5-6	20	116844	882177	verified
+19-77-4-6	20	52273	15506	verified
+19-77-5-6	20	60578	1457529	verified
+20-88-5-6	20	70921	2274735	verified

@@ -1,0 +1,6 @@
+exterior=5 girth=13 bound=20 labeled=1024 expanded=122
+exterior=6 girth=12 bound=26 labeled=32768 expanded=5150
+exterior=7 girth=11 bound=33 labeled=2097152 expanded=325243
+exterior=8 girth=8 bound=40 labeled=268435456 expanded=40997002
+exterior=8 girth=9 bound=40 labeled=268435456 expanded=40997002
+exterior=8 girth=10 bound=40 labeled=268435456 expanded=40997002
