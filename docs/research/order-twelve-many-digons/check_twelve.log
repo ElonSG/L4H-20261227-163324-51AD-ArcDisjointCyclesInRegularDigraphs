@@ -4,6 +4,16 @@ fifty arcs, missing squares=92, missing triangles=0, complete triples=90, direct
 arcs=52, triangle=[0, 1, 6], degree-five vertices=4->2
 arcs=49, triangle=[0, 3, 8], degree-five vertices=2->1
 arcs=46, triangle=[0, 5, 9], degree-five vertices=1->1
+arcs=54, triangle=[0, 1, 6], degree-five vertices=6->4
+arcs=51, triangle=[0, 3, 8], degree-five vertices=4->3
+arcs=48, triangle=[0, 4, 9], degree-five vertices=3->2
+arcs=56, triangle=[0, 3, 6], degree-five vertices=8->6
+arcs=53, triangle=[0, 1, 7], degree-five vertices=6->4
+arcs=50, triangle=[0, 4, 9], degree-five vertices=4->3
+arcs=47, triangle=[0, 5, 10], degree-five vertices=3->2
+arcs=44, triangle=[1, 3, 8], degree-five vertices=2->1
+digons=2, first step=0, packing lengths=[2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 5, 6, 11]
+digons=3, first step=0, packing lengths=[2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 11]
 digons=4, first step=0, packing lengths=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 5, 6, 11]
 digons=5, first step=0, packing lengths=[2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 6, 6, 11]
 digons=6, first step=27, packing lengths=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 6, 10]

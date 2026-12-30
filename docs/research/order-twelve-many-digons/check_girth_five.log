@@ -1,3 +1,5 @@
-acyclic graphs checked=2097152, count-bound survivors=0
-five-cycle graphs checked=177147, count-bound survivors=0
-six-cycle graphs checked=729, survivors=0, bare seven-cycle survivor=false
+first girth-five graph with 30 arcs: [98, 100, 392, 528, 3073, 132, 132, 776, 528, 3088, 3, 3]
+acyclic graphs checked=2097152, girth-five realizations=5
+five-cycle graphs checked=177147, girth-five realizations=100
+six-cycle graphs checked=729, girth-five realizations=0; bare seven-cycle realizations=0
+girth-five realizations at 29 and 30 arcs=[0, 105], minimum packing bound=5

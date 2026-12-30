@@ -198,6 +198,6 @@ fn check<const OUT: usize>(girth: usize, target: usize) -> (usize, usize, usize)
 }
 
 fn main() {
-    assert_eq!(check::<6>(6, 30), (31, 3, 56));
-    assert_eq!(check::<5>(7, 30), (27, 2, 0));
+    assert_eq!(check::<6>(6, 29), (31, 3, 360));
+    assert_eq!(check::<5>(7, 29), (27, 2, 0));
 }

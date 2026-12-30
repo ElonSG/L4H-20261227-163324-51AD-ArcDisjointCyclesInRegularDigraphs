@@ -253,11 +253,11 @@ fn delete_triangle_preserving_degree_five(graph: &mut Graph, required: usize) ->
     panic!("no triangle preserving {required} degree-five vertices");
 }
 
-fn verify_four_digon_example(mut graph: Graph) -> Vec<usize> {
-    graph[2][8] = false;
-    graph[3][7] = false;
-    graph[2][7] = true;
-    graph[3][8] = true;
+fn verify_triangle_schedule(
+    graph: Graph,
+    digons: usize,
+    schedule: &[(usize, usize)],
+) -> Vec<usize> {
     verify_regular(&graph);
     let mut residual = graph;
     let mut cycles = Vec::new();
@@ -270,8 +270,8 @@ fn verify_four_digon_example(mut graph: Graph) -> Vec<usize> {
             }
         }
     }
-    assert_eq!(cycles.len(), 4);
-    for (arcs, preserve) in [(52, 2), (49, 1), (46, 0)] {
+    assert_eq!(cycles.len(), digons);
+    for &(arcs, preserve) in schedule {
         assert_eq!(residual.iter().flatten().filter(|&&arc| arc).count(), arcs);
         let before = residual
             .iter()
@@ -315,13 +315,27 @@ fn verify_regular_examples() {
     check_triangle_bound_at_fifty_arcs(&residual);
     let cycles = pack_snapshot(&graph);
     assert!(cycles.len() >= 15);
-    let mut snapshots = BTreeMap::from([
-        (4, (0, verify_four_digon_example(graph))),
-        (5, (0, cycles.iter().map(Vec::len).collect::<Vec<_>>())),
-    ]);
+    let mut snapshots = BTreeMap::from([(5, (0, cycles.iter().map(Vec::len).collect::<Vec<_>>()))]);
+    let mut few_digons = graph;
+    for (digons, a) in [(4, 2), (3, 4), (2, 7)] {
+        few_digons[a][(a + 6) % N] = false;
+        few_digons[a + 1][(a + 5) % N] = false;
+        few_digons[a][(a + 5) % N] = true;
+        few_digons[a + 1][(a + 6) % N] = true;
+        let schedule: &[(usize, usize)] = match digons {
+            4 => &[(52, 2), (49, 1), (46, 0)],
+            3 => &[(54, 3), (51, 1), (48, 0)],
+            2 => &[(56, 6), (53, 4), (50, 2), (47, 1), (44, 0)],
+            _ => unreachable!(),
+        };
+        snapshots.insert(
+            digons,
+            (0, verify_triangle_schedule(few_digons, digons, schedule)),
+        );
+    }
     let mut random = 0x51AD_0012_u64;
     let mut switches = 0;
-    while snapshots.len() < 11 && switches < 100_000 {
+    while snapshots.len() < 13 && switches < 100_000 {
         switches += 1;
         let [a, b, c, d] = std::array::from_fn(|_| next_vertex(&mut random));
         if a != b
@@ -349,7 +363,7 @@ fn verify_regular_examples() {
             }
         }
     }
-    assert_eq!(snapshots.len(), 11);
+    assert_eq!(snapshots.len(), 13);
     for (digons, (step, lengths)) in snapshots {
         println!("digons={digons}, first step={step}, packing lengths={lengths:?}");
     }
