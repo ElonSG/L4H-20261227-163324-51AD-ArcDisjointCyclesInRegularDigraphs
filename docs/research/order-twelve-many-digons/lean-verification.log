@@ -10,3 +10,5 @@ replaying DenseTriangle
 'DirectedPacking.Twelve.one_digon_missing_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirectedPacking.Twelve.one_digon_missing_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying DigonTopology
+'DirectedPacking.Twelve.triangle_of_four_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourRegularTriangle

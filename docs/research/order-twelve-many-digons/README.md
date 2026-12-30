@@ -1,6 +1,8 @@
 # Cycle packing on twelve vertices
 
-Every loopless 5-regular digraph on twelve vertices without parallel arcs contains at least fifteen arc-disjoint simple directed cycles. A digon is an unordered pair carrying an arc in each direction. Removing its two arcs for each of the $b$ digons leaves a balanced oriented graph $H$ with $60-2b$ arcs. A balanced graph has equal incoming and outgoing degrees at every vertex. It suffices to find $15-b$ arc-disjoint cycles in $H$.
+Every loopless regular digraph on twelve vertices without parallel arcs satisfies the Alon–McDiarmid–Molloy bound. In particular, degrees four, five, six and seven give at least ten, fifteen, 21 and 28 arc-disjoint simple directed cycles, respectively.
+
+For degree five, removing the two arcs of each of the $b$ digons leaves a balanced oriented graph $H$ with $60-2b$ arcs. A digon is an unordered pair carrying an arc in each direction. A balanced graph has equal incoming and outgoing degrees at every vertex. It suffices to find $15-b$ arc-disjoint cycles in $H$.
 
 With zero digons, the missing pairs form a perfect matching. With one digon, its endpoints have missing degree three in the residual graph. Each has two distinct missing neighbors apart from the other endpoint, and the remaining six vertices have three missing pairs forming a matching. The linked finite replay enumerates the orientations of these two topologies and checks the required packings. The sections below prove the cases with at least two digons. [Zero- and one-digon proof](few-digons/README.md) · [Lean topology lemmas](lean/DigonTopology.lean)
 
@@ -123,11 +125,47 @@ For $11\le b\le14$ any cycle decomposition uses at least $\lceil (60-2b)/12\rcei
 
 This proves the twelve-vertex degree-five case with at least two digons. Together with the finite checks for zero and one digon, it proves the degree-five bound for every digon count.
 
-## Degree six and a tournament consequence
+## Degree four
+
+Every 4-regular oriented graph on twelve vertices has a triangle.
+This is a special case of the minimum-outdegree-four result
+of Hoàng and Reed. Here is a direct argument for the regular
+case. Let $v$ be any vertex, $S$ its four in-neighbors, $T$
+its four out-neighbors, and $R$ its three nonneighbors other
+than itself. If there is no triangle, no arc goes from $T$ to $S$.
+Each vertex of $T$ has at least one successor inside $T$, since
+all other outgoing arcs must go into $R$. The induced graph on $T$
+therefore has a directed cycle, which must have length four. It has
+no chord, since either direction of a chord gives a triangle. Thus
+each vertex of $T$ has exactly one successor inside $T$ and sends an
+arc to every vertex in $R$. Applying the same count in reverse
+shows that each vertex in $R$ sends to every vertex in $S$.
+An arc from $S$ to $T$ would now close a triangle through a vertex
+of $R$. Hence the outgoing arcs at each vertex of $S$ go only
+to $v$ and to other vertices of $S$. In $S$, the reversed argument
+gives a chordless directed four-cycle, so each vertex would have
+just two outgoing arcs, a contradiction. [Lean proof](lean/FourRegularTriangle.lean) · [Hoàng–Reed, pp. 103–107](https://doi.org/10.1016/0012-365X(87)90122-1) · [Nathanson, §2, p. 4](https://arxiv.org/pdf/math/0603469v1#page=4)
+
+In a loopless 4-regular digraph, removing $b$ digons leaves
+$48-2b$ arcs. If $b=0$, first delete a triangle. The remaining
+45 arcs yield four cycles of length at most four, because there
+are at least 45, 41, 37 and 33 arcs before their deletions.
+At least 29 arcs remain and yield five more cycles.
+For $1\le b\le5$, delete $5-b$ cycles of length at most four.
+Before any of these deletions there are at least $32+2b\ge34$
+arcs, so the short-cycle bound applies. At least $28+2b\ge30$
+arcs remain and give five more cycles. For $6\le b<10$,
+the initial residual graph has at least 30 arcs and thus at least
+five cycles, enough together with the digons. When $b\ge10$,
+use the digons. This proves the ten-cycle bound for degree four.
+
+## Complements and a tournament consequence
 
 The loopless complement of a twelve-vertex 6-regular digraph is 5-regular. Its one-way part is the reverse of the original one-way part. Taking all digons and then packing the one-way part preserves the maximum cycle count by the complement identity in the topic opening. The two digon counts differ by six since the total arc counts are 72 and 60. Thus every twelve-vertex 6-regular digraph has at least 21 arc-disjoint simple directed cycles.
 
-Together with the earlier degree-six splitting theorem, this gives 21 arc-disjoint cycles in every regular tournament on thirteen vertices. The Lean theorem for splitting and lifting retains the twelve-vertex degree-six bound as its premise. The argument here uses the written complement identity and finite twelve-vertex results to discharge that premise. [Complement identity](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2) · [Degree-six Lean reduction](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8224188504)
+The same identity gives 28 cycles at degree seven from the degree-four result. Degrees zero through three follow from Alon, McDiarmid and Molloy, and degrees eight through eleven are their complements. [Original theorem](https://web.math.princeton.edu/~nalon/PDFS/cycles6.pdf#page=1) · [Complement identity](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2)
+
+Together with the earlier degree-six splitting theorem, the degree-six result gives 21 arc-disjoint cycles in every regular tournament on thirteen vertices. The Lean theorem for splitting and lifting retains the twelve-vertex degree-six bound as its premise. The argument here uses the written complement identity and finite twelve-vertex results to discharge that premise. [Degree-six Lean reduction](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8224188504)
 
 ## Executable checks and related literature
 
@@ -137,7 +175,7 @@ sh replay.sh "$fresh_work"
 
 The two finite shortest-cycle enumerations prove the stated bounds for girth five through seven and check the five-cycle packing for each of the 105 labeled girth-five realizations, all of which have 30 arcs. The third replay exhausts the disjoint mixed crossing-neighborhood patterns on cycle lengths seven through twelve, checks the local reconnection on examples with two to six cycles, and validates arc partitions in thirteen constructed 5-regular graphs with two through fourteen digons. The examples with two through four digons check degree-five vertex retention after each triangle deletion. The $b=5$ example checks the missing-pair counts and the resulting triangle inequality against the numbers obtained from all triples. [Girth five](check_girth_five.rs) · [Girth six and seven](check_girth_six_seven.rs) · [Examples](check_twelve.rs) · [Observed exits](verification.tsv)
 
-Lean verifies that every balanced oriented graph on twelve vertices has maximum degree at most five, that each degree-five vertex lies in a directed triangle when there are at least 41 arcs, and that some directed triangle exists at 49 or more arcs. These declarations use only `propext`, `Classical.choice` and `Quot.sound`. The triangle selection argument, girth searches and final packing bound are checked by the written proof and the Rust replays above. [Lean module](lean/DenseTriangle.lean) · [Kernel replay](lean-verification.log)
+Lean verifies the topology for zero and one digon, the degree-five triangle criteria, and the triangle theorem for 4-regular oriented graphs. The audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. The triangle selection argument, girth searches and final packing bounds use the written proof and the Rust replays above. [Degree-five criteria](lean/DenseTriangle.lean) · [Digon topology](lean/DigonTopology.lean) · [Degree-four criterion](lean/FourRegularTriangle.lean) · [Kernel replay](lean-verification.log)
 
 ~~~sh
 sh replay-lean.sh "$pinned_lake_environment" "$fresh_lean_work"
