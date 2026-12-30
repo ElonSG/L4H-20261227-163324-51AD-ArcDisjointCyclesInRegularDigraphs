@@ -1,0 +1,2 @@
+candidate bound=46 internal=20 adjacency=[0, 1, 3, 5, 12, 30, 56, 112, 224] crossing mask=126
+completed counts=[544538947, 262440486, 1] maximum at most 46

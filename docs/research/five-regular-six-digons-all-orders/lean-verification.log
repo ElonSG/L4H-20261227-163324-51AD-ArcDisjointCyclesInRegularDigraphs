@@ -1,0 +1,4 @@
+'DirectedPacking.SixDigonsFinal.equality_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.SixDigonsFinal.impossible_neighbor_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.SixDigonsFinal.schedules' does not depend on any axioms
+'DirectedPacking.SixDigonsFinal.independent_schedules' does not depend on any axioms
