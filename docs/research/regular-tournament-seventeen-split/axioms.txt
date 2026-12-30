@@ -1,0 +1,11 @@
+'DirectedPacking.DegreeEight.complete_six_minus_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeEight.shortage_blocks_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeEight.hall_shortage_shapes_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeEight.six_residual_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeEight.unbalanced_eight_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeEight.choose_outside_sources_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeEight.balanced_eight_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeEight.exists_split_vertex_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeEight.seventeen_regular_tournament_of_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
