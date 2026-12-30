@@ -1,0 +1,4 @@
+six-regular tournament on 13 vertices, deletion 12 fails Hall for [0, 1, 2] with targets [10, 11]
+deletion 0, residual 4-by-4 graph has both possible forbidden pairs [(7, 5), (8, 6)]
+checked replacements [(2, 1), (10, 12), (7, 3), (8, 4), (9, 5), (11, 6)]
+12 surviving vertices each have indegree and outdegree six, with 12 distinct expanded original arcs

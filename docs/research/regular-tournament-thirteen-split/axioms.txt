@@ -1,0 +1,8 @@
+'DirectedPacking.DegreeSix.shortage_blocks_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSix.complete_four_minus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSix.hall_shortage_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSix.few_forbidden_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSix.exists_split_vertex_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSix.thirteen_regular_tournament_of_twelve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
