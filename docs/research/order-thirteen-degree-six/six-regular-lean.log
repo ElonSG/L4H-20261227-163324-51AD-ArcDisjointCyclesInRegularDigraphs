@@ -1,0 +1,3 @@
+'DirectedPacking.DegreeSix.shortage_blocks_with_digons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeSix.thirteen_regular_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SixRegularSplit
