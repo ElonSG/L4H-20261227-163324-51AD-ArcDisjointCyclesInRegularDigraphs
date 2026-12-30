@@ -1,0 +1,6 @@
+model	max_degree	threshold	solver_exit	clauses	certificate_actions	lean_result
+four	4	43	20	41435	140911	verified
+four	5	0	20	15207	7253	verified
+four	6	0	20	16631	6462	verified
+five	3	34	20	66586	139018	verified
+five	4	34	20	68916	57163	verified
