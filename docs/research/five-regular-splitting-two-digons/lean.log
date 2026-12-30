@@ -1,0 +1,2 @@
+'DirectedPacking.FiveTwoDigons.small_support_bound' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveTwoDigons.four_endpoint_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
