@@ -1,0 +1,15 @@
+Hall failure at 18 with shores (3, 7) and allowed targets [16, 17]
+split at 0 checks all pairs, restored degrees and eighteen original arcs [(2, 1), (16, 18), (10, 4), (11, 5), (12, 3), (13, 7), (14, 8), (15, 9), (17, 6)]
+Hall failure at 18 with shores (4, 6) and allowed targets [10, 16, 17]
+full forbidden row 10, source for k 11, source for v 10
+split at 0 checks all pairs, restored degrees and eighteen original arcs [(2, 1), (11, 3), (10, 18), (12, 4), (13, 5), (14, 6), (15, 7), (16, 8), (17, 9)]
+Hall failure at 18 with shores (4, 6) and allowed targets [15, 16, 17]
+full forbidden row 10, source for k 10, source for v 15
+split at 0 checks all pairs, restored degrees and eighteen original arcs [(2, 1), (10, 3), (15, 18), (11, 5), (12, 4), (13, 7), (14, 6), (16, 8), (17, 9)]
+Hall failure at 18 with shores (5, 5) and allowed targets [14, 15, 16, 17]
+T external indegrees [1, 1, 1, 1, 1]
+split at 0 checks all pairs, restored degrees and eighteen original arcs [(3, 1), (4, 2), (11, 5), (12, 6), (13, 10), (14, 7), (15, 8), (16, 9), (17, 18)]
+Hall failure at 18 with shores (5, 5) and allowed targets [14, 15, 16, 17]
+T internal indegrees [0, 2, 2, 3, 3]
+T external indegrees [3, 1, 1, 0, 0]
+split at 0 checks all pairs, restored degrees and eighteen original arcs [(3, 1), (4, 2), (11, 7), (12, 6), (13, 10), (14, 5), (15, 8), (16, 9), (17, 18)]

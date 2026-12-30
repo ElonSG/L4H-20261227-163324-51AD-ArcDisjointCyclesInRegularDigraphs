@@ -1,0 +1,25 @@
+# Missing-arc splitting for nine-regular tournaments
+
+Every nine-regular tournament on nineteen vertices permits deletion of one vertex and replacement by nine missing arcs. The eighteen-vertex loopless digraph has both degrees nine. The earlier cycle lift preserves the size of an arc-disjoint cycle packing from the smaller graph. The eighteen-vertex bound of 45 cycles is the premise of the Lean implication. [Lean implication](lean/NineReduction.lean) · [Frozen target](../../../lean/targets/proposition/Target.lean) · [Earlier cycle lift](../regular-tournament-eleven-split/README.md)
+
+A failed Hall test at $v$ gives incoming and outgoing shores $S,T$ of total size ten, with every cross arc directed from $S$ to $T$. The possible shapes are $(3,7)$, $(4,6)$ and $(5,5)$ up to reversal. [Shore classification](lean/NineCounts.lean)
+
+In the $(3,7)$ case, the incoming shore is a saturated directed triangle. The same two explicit pairs as in the lower-degree cases leave a seven-by-seven matching. At most fourteen residual pairs are forbidden. No row can forbid all seven choices, since its source already sends three arcs to $S$. Each column can forbid at most five choices, since its target already receives four arcs from $S$ and $v$. A Hall obstruction with three to five sources needs at least fifteen forbidden pairs. Obstructions with six or seven sources violate the column bound. An obstruction with two sources would give each six forbidden targets. Both sources would then send all nine outgoing arcs to $S$ and those targets, leaving no arc between the two sources. This contradicts the tournament orientation. [Seven-by-seven criterion](lean/NineMatching.lean) · [Degree and saturation checks](lean/SevenPairingShores.lean) · [Repair](lean/UnbalancedNine.lean)
+
+In the $(4,6)$ case, the four-vertex lemma and the three pairs from the degree-eight construction leave a six-by-six matching with at most nine forbidden entries. A column cannot be entirely forbidden. There is at most one all-forbidden row among the outside vertices. If its source receives an arc from $v$, use it for the pair going to $v$ when a different source can be paired to the fourth vertex of $S$. Otherwise pair it to that fourth vertex. If the source points into $v$, its six outgoing arcs to $T$, the arc to $v$, and the arcs to the two saturated vertices of $S$ exhaust its outdegree. It can again be paired to the fourth vertex of $S$. The six-by-six matching criterion completes the split. [Outside choices](lean/NineRepairChoices.lean) · [Four-by-six repair](lean/FourSixRepair.lean)
+
+In the $(5,5)$ case choose $x$ in $S$ with internal outdegree at least two. Such a vertex exists because the five internal outdegrees sum to ten. Any square obstruction at $x$ has at least three sources outside $S,T,\{v\}$ and a target in $T$. The target already receives six arcs from $S$ and $v$. Its remaining indegree is three. Thus the new obstruction forces the internal outdegree of $x$ to be two and the chosen target's internal indegree in $T$ to be zero. Since the internal indegrees in $T$ sum to ten, some vertex $y$ in $T$ has internal indegree at least three. Reverse all arcs and try $y$. A square obstruction there would have at least four outside sources pointing to a vertex with an incoming budget of three, a contradiction. At any selected vertex a nonsquare Hall obstruction is handled by its explicit repair. [Square obstruction](lean/SquareNine.lean) · [Vertex selection](lean/NineExists.lean)
+
+Rust independently checks five nineteen-vertex tournaments with all three Hall obstruction shapes. Two $(4,6)$ examples use opposite choices for the full forbidden row. The square examples realize external indegrees $[1,1,1,1,1]$ and $[3,1,1,0,0]$ on $T$. The latter has internal indegrees $[0,2,2,3,3]$. The executable checks an actual split, both restored degrees and eighteen distinct original arcs for each example. [Examples](check_nine.rs) · [Observed output](check_nine.log)
+
+## Verification
+
+Use the pinned Lean 4.35.0 environment and replay the earlier bundles in order. The nine new modules compile with trust level zero and warnings as errors and pass kernel replay. [Earlier bundles](../regular-tournament-seventeen-split/README.md) · [Verification](verification.tsv) · [Axioms](axioms.txt)
+
+~~~sh
+sh replay.sh "$pinned_lake_environment" "$replayed_eleven_vertex_bundle" "$replayed_thirteen_vertex_bundle" "$replayed_fifteen_vertex_bundle" "$replayed_seventeen_vertex_bundle" "$fresh_work"
+rustc --edition=2021 -D warnings check_nine.rs -o "$fresh_work/check_nine"
+"$fresh_work/check_nine"
+~~~
+
+The Codex GPT-6 older-literature agent developed and formalized the degree-nine repairs and constructed the examples. The proof reuses the earlier split, cycle lift, four-vertex lemma and six-by-six matching criterion. Original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Alon–McDiarmid–Molloy, Conjecture 1](https://web.math.princeton.edu/~nalon/PDFS/cycles6.pdf#page=1)

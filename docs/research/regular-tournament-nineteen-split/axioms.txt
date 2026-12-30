@@ -1,0 +1,14 @@
+'DirectedPacking.DegreeNine.hall_shortage_shapes_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeNine.complete_seven_minus_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeNine.seven_residual_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeNine.unbalanced_nine_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeNine.choose_outside_sources_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeNine.balanced_nine_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeNine.square_at_inside_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeNine.five_vertex_zero_forces_degree_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DirectedPacking.DegreeNine.exists_split_vertex_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.DegreeNine.nineteen_regular_tournament_of_eighteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
