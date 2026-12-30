@@ -1,0 +1,5 @@
+d=6: 6 digons, 12 triangles, 3 four-cycles, 2 cycles of length 6
+d=7: 7 digons, 14 triangles, 7 four-cycles, 2 cycles of length 7
+d=8: 8 digons, 16 triangles, 12 four-cycles, 2 cycles of length 8
+d=9: 9 digons, 18 triangles, 18 four-cycles, 2 cycles of length 9
+verified all original arcs exactly once for each degree 6 through 128

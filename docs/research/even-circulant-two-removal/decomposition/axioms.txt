@@ -1,0 +1,4 @@
+'DirectedPacking.EvenOrder.circulant_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.EvenOrder.two_deletion_leaves_full_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.EvenOrder.no_two_deletion_degree_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.EvenOrder.even_circulant_packing_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
