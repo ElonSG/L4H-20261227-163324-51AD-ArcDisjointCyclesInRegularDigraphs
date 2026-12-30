@@ -1,0 +1,2 @@
+'DirectedPacking.FiveWitnessForest.bound' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveWitnessForest.two_digons_exception' depends on axioms: [propext, Quot.sound]
