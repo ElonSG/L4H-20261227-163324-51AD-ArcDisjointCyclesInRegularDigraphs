@@ -1,0 +1,6 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'DirectedPacking.FiveSharperPaths.enough_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveSharperPaths.endpoint_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveSharperPaths.schedule_22' does not depend on any axioms
+'DirectedPacking.FiveSharperPaths.schedule_19' does not depend on any axioms
+'DirectedPacking.FiveSharperPaths.schedule_18' does not depend on any axioms
