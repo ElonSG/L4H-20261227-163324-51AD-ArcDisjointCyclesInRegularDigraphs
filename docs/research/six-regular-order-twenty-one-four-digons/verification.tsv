@@ -1,4 +1,4 @@
-case	variables	clauses	result
+case	clauses	lrat_actions	result
 21-distance-51-3-8-131313135	28056	8985	verified
 21-distance-51-3-8-131313144	28188	7654	verified
 21-distance-51-3-8-131313153	28597	7670	verified

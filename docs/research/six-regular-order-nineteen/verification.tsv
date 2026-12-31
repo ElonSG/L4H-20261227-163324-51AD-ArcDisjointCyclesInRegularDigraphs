@@ -1,4 +1,4 @@
-case	variables	clauses	result
+case	clauses	lrat_actions	result
 19-root-witness-45-3-7-1	37651	777291	verified
 19-root-witness-45-3-7-2	37383	1094678	verified
 19-root-witness-45-3-7-3	37474	404162	verified
