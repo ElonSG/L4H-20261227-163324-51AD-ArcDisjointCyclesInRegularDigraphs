@@ -1,0 +1,5 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'DirectedPacking.FiveBoundary.remaining_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedPacking.FiveBoundary.schedule' does not depend on any axioms
+'DirectedPacking.FiveBoundary.first_length' depends on axioms: [propext, Quot.sound]
+'DirectedPacking.FiveBoundary.second_length' depends on axioms: [propext, Quot.sound]
