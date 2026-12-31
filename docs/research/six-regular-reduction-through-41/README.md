@@ -1,0 +1,29 @@
+# Six-regular cycle packing reduces to orders through 41
+
+For every nonempty loopless six-regular digraph without parallel arcs, the conjecture asks for twenty-one pairwise arc-disjoint simple directed cycles. This note strengthens the [reduction through 44](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8245725368) by treating orders 42, 43 and 44. The [proof through order 25](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8245998053) leaves orders 26 through 41.
+
+Write $n$ for the order, $b$ for the number of digons and $r$ for their endpoint count. A digon consists of the two opposite arcs between its endpoints. Assume there is no regular missing-arc split. Such a split would lift a packing from the previous order.
+
+## Nine disjoint digons
+
+Suppose $b=9$ and all nine digons are pairwise vertex-disjoint. Removing the digon arcs leaves a balanced orientation with minimum common degree at least five. Theorem 2 of Lichiardopol, Pór and Sereni supplies three pairwise vertex-disjoint directed cycles. Their total length is at most $n$ and removing them reduces the degree of each vertex by at most one. The remainder has at least $5n-18$ arcs and minimum outdegree at least four. [Lichiardopol–Pór–Sereni, Theorem 2, p. 2 of the author manuscript](https://hal.science/hal-00487102/document) · [Journal version](https://doi.org/10.1137/080715792)
+
+Make one cycle deletion of length at most $\lceil n/4\rceil$ using the minimum-outdegree-four case of the Caccetta–Häggkvist conjecture proved by Hoàng and Reed. The remaining minimum outdegree is at least three, so Hamidoune's theorem supplies a cycle of length at most $\lceil n/3\rceil$. Make three further deletions by the [two-step girth inequality](https://github.com/ElonSG/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/blob/4bd95a7cca8d15e100a16c5db1459cf4e229a889/docs/research/six-regular-density/README.md). The final arc lower bounds at orders 42, 43 and 44 are 88, 90 and 94, respectively. Each is at least $2n+1$, so the [reconnection lemma](https://github.com/ElonSG/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/blob/b17935b1286b59f13bebdfaf8e8bec51ccadc157/docs/research/order-twelve-many-digons/README.md#a-local-obstruction-in-a-maximum-decomposition) supplies four more cycles. The total is $9+3+5+4=21$. [Hoàng–Reed](https://doi.org/10.1016/0012-365X(87)90122-1) · [Hamidoune](https://doi.org/10.1016/0095-8956(87)90009-8) · [Sullivan, §2.1](https://arxiv.org/pdf/math/0605646v1) · [Nathanson, §2, p. 4](https://arxiv.org/pdf/math/0603469v1#page=4)
+
+## Nine digons with an intersection
+
+Use the [weighted endpoint construction](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8245894396). Let $N_i=a_i+c_i$ count ordinary vertices in Hall direction $i$. In each direction the endpoint weight is at least $2N_i$ and at most $3b+k_i$, where $k_i$ counts the four-cycles constructed in that direction. The two collections are mutually arc-disjoint and avoid the digon arcs. In a direction selecting zero cycles, every nonisolated component with $h$ edges has weight at most $2h$, so if there is such a component the total weight is at most $3b-2$.
+
+Here $r\le17$. If $k_1+k_2=0$, each direction contributes at most $\lfloor 25/2\rfloor=12$ ordinary vertices. Thus $n\le41$. In particular 42 and 44 each have at least one four-cycle.
+
+At order 43 suppose $k_1+k_2\le1$. One direction has zero cycles and at most twelve ordinary vertices. If $r\le16$, the other direction has at most $\lfloor28/2\rfloor=14$, giving $n\le42$. If $r=17$, the graph of digons consists of one two-edge star and seven isolated edges. In fact $\sum_v(\deg(v)-1)=18-17=1$ over its endpoints, so precisely one vertex has degree two and every other endpoint has degree one. If the other direction selects its one cycle in the star, the star has weight at most six and the seven isolated edges have weight at most 21. If it selects none in the star, the star has weight at most four and the other components have total weight at most 22. The other direction therefore contributes at most thirteen ordinary vertices, still giving $n\le42$. This proves that order 43 has at least two of the four-cycles.
+
+## All the digon counts
+
+The weighted bound $2n\le 10b+k$ with $k\le2b$ excludes $b\le6$ in the absence of a split. For $b=7$ it gives at least four of the four-cycles and for $b=8$ at least three. Delete these cycles and the digons, then use the two-step girth bound for $17-b-k$ ordinary cycle deletions where $k$ is the selected four-cycle count. The same schedule works for intersecting $b=9$ using respectively one, two and one four-cycles at orders 42, 43 and 44. In every case the remaining arc count is at least $2n+1$, so the reconnection lemma completes the twenty-one-cycle packing. The [two-step girth theorem](https://github.com/ElonSG/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/blob/4bd95a7cca8d15e100a16c5db1459cf4e229a889/docs/research/six-regular-density/README.md#packing-with-many-digons) already treats $b\ge10$ at these orders. Together with lifting in the split case this reduces the conjecture to orders at most 41.
+
+[Lean replay](SixThroughFortyOne.lean) verifies the degree and weight arithmetic, the two families of deletion schedules and the final cycle counts. The graph arguments and the applications of the cited theorems are given in this note. The Codex GPT-6 older-literature agent developed this reduction. Original contributions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+~~~sh
+sh replay.sh "$topic_git_checkout" "$topic_mathlib_environment" "$fresh_output"
+~~~
