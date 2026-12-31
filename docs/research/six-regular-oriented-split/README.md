@@ -1,0 +1,43 @@
+# Missing-arc splits in six-regular orientations
+
+Every finite nonempty loopless six-regular digraph with no parallel arcs and no digons has a vertex admitting a regular missing-arc split. Thus its twenty-one-cycle packing follows from the full degree-six result at one fewer vertex. This gives a written proof of the split in the [previous fifteen-vertex no-digon result](https://github.com/lean4human/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/issues/2#issuecomment-8234937274), and the reduction applies at arbitrary order. The smaller graph may contain digons.
+
+## Four columns after removing the extra rows
+
+At a vertex $v$, form the bipartite matching problem from the six incoming neighbors to the six outgoing neighbors, using missing arcs. The two sets are disjoint because the graph is oriented, so no matched pair yields a loop. If there is no perfect matching, Hall's theorem gives nonempty shores $S\subseteq N^-(v)$ and $T\subseteq N^+(v)$ with $|S|+|T|=7$ and all arcs from $S$ to $T$ present. Neither size can be one. A source sending to six targets and to $v$ would exceed outdegree six, and a target receiving from six sources and from $v$ would exceed indegree six.
+
+Suppose the shore sizes are $(3,4)$. Assume every vertex of the incoming shore $S$ is ordinary, meaning it meets no digon. The local argument only needs this condition and also applies when other vertices of the graph are nonordinary, provided $v$ and the shores are as above. Every vertex $x$ of $S$ points to $v$ and all four vertices of $T$. It therefore has one extra successor $y$ and at most one successor inside $S$. Every column of $T$ already receives from the four vertices $S\cup\{v\}$, so at most two rows outside this set can forbid that column. Call a vertex outside this set a full blocker if it points to all four columns of $T$. There are at most two full blockers.
+
+In any four-by-four matching with this column capacity, Hall can fail only if some row has no neighbor, or two rows have the same unique available column. For any three or more rows, every column has a neighbor because at most two of those rows are forbidden there. Lean verifies the resulting matching criterion.
+
+If a full blocker exists anywhere outside $S\cup\{v\}$, no two other external rows can both forbid the same column. Thus after removing every full blocker from the rows used with $T$, the matching criterion holds. If no full blocker exists, there is at most one unordered pair of external rows that forbids the same three columns. Indeed two unequal pairs of rows forbidding triples of columns would share a forbidden column, where their union would have at least three rows. In this case the matching criterion holds as soon as the rows used with $T$ exclude at least one member of that pair.
+
+## Trial splits inside the smaller shore
+
+At a trial vertex $x\in S$, the outgoing columns are $T\cup\{v,y\}$. At least three external predecessor rows are available for column $v$, since $v$ already receives from all three of $S$. If $x$ is a source of the graph induced on $S$, all six predecessor rows are external and at least one is available for column $y$, since $y$ already receives from $x$. If $x$ has just one predecessor $z$ inside $S$, assign $z$ to column $y$. The six outgoing neighbors of $z$ are $x,v$ and all four vertices of $T$, so $z$ does not send to $y$. Equality $z=y$ would give a digon at $x$, also impossible. The other five rows are external. A vertex with two incoming arcs from $S$ will not be used for a trial.
+
+### Full blockers exist
+
+If $x$ is a source and has no full blocker among its predecessor rows, assign a row to $y$ and a different available row to $v$. If it has one full blocker, assign it to $y$ if possible and then assign $v$ from one of the at least three rows available for it. Otherwise the blocker sends to $T$, $x$ and $y$, which exhausts its degree and leaves it available for $v$. Then use a different row for $y$. If both full blockers occur, each can use at least one of $v,y$, since it already sends to $x$ and the four points of $T$. They can be matched to these two columns unless both send to the same extra column $e\in\{v,y\}$. In the latter case their out-neighborhoods are exactly $T\cup\{x,e\}$. If $e\notin S$, choose another $x'\in S$ with at most one internal predecessor. Such a choice exists because $S$ has at most three internal arcs. There are no full blockers at $x'$. If $e\in S$, then $e=y$ and $x$ sends to $e$. The third vertex of $S$ is outside both blockers' out-neighborhoods and has at most one internal predecessor, because $x$ uses its single internal arc to $e$. Use this third vertex instead. With no blockers, either kind of trial completes the split.
+
+This covers the case in which $S$ has a source. Otherwise all three vertices of $S$ have internal indegree one and they form a directed triangle. A full blocker that sends to $v$ can point to at most one vertex of $S$. If both blockers send to $v$, choose a vertex of $S$ avoided by both. If exactly one sends to $v$, choose a vertex avoided by that blocker. If neither sends to $v$, choose a vertex avoided by at least one of them, since a full blocker cannot point to all three points of $S$. These choices also cover the case of just one full blocker. At the chosen vertex there is at most one full-blocker row, and it is available for $v$. Use the internal predecessor for $y$, use that blocker for $v$ if it occurs, and match the other rows to $T$.
+
+### No full blocker exists
+
+There is at most one bad pair, which can block matching to $T$ only if both of its rows occur in the four remaining rows. If the pair does not exist or both members are not predecessor rows of $x$, a trial with at most one internal predecessor works by assigning $v$ and $y$ as above. If the pair exists and at least one of its rows can use $v$, use that row for $v$ when both occur. In a source trial, if the same row is the only row that can use $y$, use it for $y$ instead and choose a different row for $v$. The four rows then match to $T$.
+
+It remains that both rows of the bad pair point to $v$. Each also points to the same three columns of $T$, and can point to at most two vertices of $S$. If some vertex $x$ with internal indegree at most one lacks one of the two bad rows, its trial succeeds. Otherwise the two bad rows point to both vertices of $S$ of internal indegree at most one. There cannot be a third such vertex. Thus $S$ is an in-star whose two sources point to its sink. For a source trial the extra column $y$ is this sink. Both bad rows already send to $v$, three vertices of $T$, and both sources. Neither sends to the sink, so assign one to $y$ and a different available row to $v$. The remaining four rows match to $T$.
+
+This proves that a $(3,4)$ Hall obstruction implies a split at some vertex of the incoming shore. By reversal a $(4,3)$ obstruction also implies a split.
+
+## Eliminating the remaining Hall types
+
+Assume no vertex splits. Every vertex then has a Hall obstruction of type $(2,5)$ or $(5,2)$. At a $(2,5)$ center, its two incoming witnesses have the same six-point out-neighborhood, consisting of the center and the outgoing shore. A vertex with such an out-twin cannot have a $(5,2)$ obstruction of its own. The two targets of that obstruction would each receive from the five sources, the center, and its twin. The twin is not one of the sources because it cannot send to the center, which would require a loop in the common out-neighborhood.
+
+Every witness of a $(2,5)$ center is therefore another $(2,5)$ center. Two different centers cannot share a witness: both would belong to its out-neighborhood, and each would point to the other because it points to the rest of that neighborhood. This would be a digon. There are consequently twice as many distinct witnesses as centers, all among those very centers. Finiteness forces the class to be empty. By reversal the $(5,2)$ class is also empty, contradicting nonemptiness.
+
+The [Lean split lifting theorem](https://github.com/ElonSG/L4H-20261227-163324-51AD-ArcDisjointCyclesInRegularDigraphs/blob/87ad0f5f666110f76853984f50d42a4a3715840b/docs/research/regular-tournament-eleven-split/lean/SplitLiftsPacking.lean) transfers a cycle packing from the smaller regular graph. The [Lean replay](LocalMatching.lean) checks the four-row matching criterion. The trial case analysis is given above. The Codex GPT-6 older-literature agent developed the six-regular local split repair. Original contributions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+~~~sh
+sh replay.sh "$topic_git_checkout" "$topic_mathlib_environment" "$fresh_output"
+~~~
