@@ -1,0 +1,20 @@
+[8]: 1 step sets, split/digons/2-block/4-block/order-10 = [0, 1, 0, 0, 0]
+[9]: 8 step sets, split/digons/2-block/4-block/order-10 = [8, 0, 0, 0, 0]
+[10]: 36 step sets, split/digons/2-block/4-block/order-10 = [22, 6, 4, 0, 4]
+[11]: 120 step sets, split/digons/2-block/4-block/order-10 = [120, 0, 0, 0, 0]
+[12]: 330 step sets, split/digons/2-block/4-block/order-10 = [308, 18, 2, 2, 0]
+[13]: 792 step sets, split/digons/2-block/4-block/order-10 = [792, 0, 0, 0, 0]
+[14]: 1716 step sets, split/digons/2-block/4-block/order-10 = [1689, 19, 8, 0, 0]
+[15]: 3432 step sets, split/digons/2-block/4-block/order-10 = [3312, 120, 0, 0, 0]
+[16]: 6435 step sets, split/digons/2-block/4-block/order-10 = [6400, 15, 18, 2, 0]
+[17]: 11440 step sets, split/digons/2-block/4-block/order-10 = [11440, 0, 0, 0, 0]
+[18]: 19448 step sets, split/digons/2-block/4-block/order-10 = [19332, 84, 32, 0, 0]
+[2, 8]: 6435 step sets, split/digons/2-block/4-block/order-10 = [6336, 51, 44, 4, 0]
+[4, 4]: 6435 step sets, split/digons/2-block/4-block/order-10 = [6336, 63, 24, 12, 0]
+[2, 2, 2, 2]: 6435 step sets, split/digons/2-block/4-block/order-10 = [6000, 435, 0, 0, 0]
+[3, 6]: 19448 step sets, split/digons/2-block/4-block/order-10 = [19152, 264, 32, 0, 0]
+order 17 mixed-step split: [(1, 8), (8, 1), (9, 16), (13, 2), (14, 3), (15, 4), (16, 9)]
+order 16 block 2: 32 cycles, 112 distinct arcs
+order 20 block 4: 46 cycles, 140 distinct arcs
+order 10 subgroup 5: 28 cycles, 62 distinct arcs
+complete: 82511 step sets
